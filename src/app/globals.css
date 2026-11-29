@@ -62,3 +62,12 @@ body:has(#website:target) .entry-screen{opacity:0;visibility:hidden;pointer-even
 @media(max-height:700px){
  .entry-line{top:19vh}.entry-button{top:73vh}.entry-subline{top:83vh}
 }
+
+.entry-content{position:static;z-index:2}
+.entry-kicker,.entry-line,.entry-button,.entry-subline{position:absolute;left:50%;transform:translateX(-50%)}
+.entry-kicker{top:8vh}
+.entry-line{top:24vh}
+.entry-button{top:76vh}
+.entry-subline{top:85vh}
+.entry-button:hover{transform:translate(-50%,-2px)}
+@media(max-height:700px){.entry-line{top:19vh}.entry-button{top:73vh}.entry-subline{top:83vh}}
