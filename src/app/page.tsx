@@ -1,13 +1,14 @@
 import Image from "next/image";
 
 const soundCloudProfile = "https://soundcloud.com/user-935234407";
+const heroArtwork = "/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png";
 
 export default function HomePage() {
   return (
     <main>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="DJ Van Harden home">
-          <Image src="/van-harden-logo.svg" alt="DJ Van Harden — Underground DNA" width={220} height={66} priority />
+          <Image src="/van-harden-logo.svg" alt="DJ Van Harden" width={220} height={66} priority />
         </a>
         <nav aria-label="Main navigation">
           <a href="#sound">SOUND</a><a href="#artist">ARTIST</a><a href="#booking">BOOKING</a>
@@ -16,11 +17,21 @@ export default function HomePage() {
       </header>
 
       <section className="hero" id="home">
-        <div className="hero-noise" />
+        <div className="hero-atmosphere" aria-hidden="true" />
         <div className="hero-topline"><span>INDEPENDENT ELECTRONIC MUSIC</span><span>EST. — UNDERGROUND DNA</span></div>
         <div className="hero-center">
           <p className="eyebrow"><i /> NO COMPROMISE. JUST THE SOUND.</p>
-          <Image className="hero-logo" src="/van-harden-logo.svg" alt="DJ Van Harden — Underground DNA" width={1000} height={300} priority />
+          <div className="hero-artwork-wrap">
+            <Image
+              className="hero-artwork"
+              src={heroArtwork}
+              alt="DJ VAN HARDEN — Underground DNA. Metallic red and gold industrial artwork."
+              width={1671}
+              height={941}
+              priority
+              sizes="(max-width: 700px) 100vw, 92vw"
+            />
+          </div>
           <p className="hero-description">A DISTINCT SOUND. AN UNDERGROUND MINDSET.</p>
           <a className="listen-button" href={soundCloudProfile} target="_blank" rel="noreferrer"><span className="play">▶</span> LISTEN ON SOUNDCLOUD <span className="arrow">↗</span></a>
         </div>
