@@ -41,3 +41,24 @@
 }
 @media(max-height:650px){.entry-kicker{top:5vh}.entry-line{margin-bottom:16px}.entry-subline{margin-top:16px}.entry-footer{bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Mobile composition correction: full original artwork is fitted, never cropped. */
+.entry-backdrop:before{background-position:center;background-size:cover}
+.entry-backdrop:after{background-position:center 48%;background-size:100% auto;background-repeat:no-repeat}
+.entry-content{position:relative;z-index:2}
+.entry-kicker{top:8vh}
+.entry-line{position:absolute;top:25vh;margin:0}
+.entry-button{position:absolute;top:76vh;display:inline-flex;align-items:center;justify-content:center;min-width:260px;text-align:center;z-index:4;text-decoration:none}
+.entry-subline{position:absolute;top:85vh;margin:0}
+.entry-footer{z-index:2}
+#website:target{opacity:1;visibility:visible;pointer-events:auto}
+body:has(#website:target) .entry-screen{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:700px){
+ .entry-backdrop:after{background-position:center 48%;background-size:100% auto}
+ .entry-line{top:24vh;font-size:7px;white-space:nowrap}
+ .entry-button{top:76vh;min-width:270px;padding:18px 22px}
+ .entry-subline{top:85vh;font-size:6px;white-space:nowrap}
+}
+@media(max-height:700px){
+ .entry-line{top:19vh}.entry-button{top:73vh}.entry-subline{top:83vh}
+}
