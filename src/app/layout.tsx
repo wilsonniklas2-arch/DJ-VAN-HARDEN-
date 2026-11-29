@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "DJ VAN HARDEN | UNDERGROUND DNA",
-  description: "Official artist platform of DJ VAN HARDEN.",
+  description: "DJ VAN HARDEN — Underground DNA. No compromise. Just the sound.",
   applicationName: "DJ VAN HARDEN",
 };
 
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="de">
       <body>{children}</body>
     </html>
   );
