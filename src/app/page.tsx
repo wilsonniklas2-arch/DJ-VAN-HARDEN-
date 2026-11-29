@@ -12,12 +12,12 @@ export default function HomePage() {
         <div className="entry-content">
           <p className="entry-kicker">INDEPENDENT ELECTRONIC MUSIC</p>
           <p className="entry-line"><span /> NO COMPROMISE. JUST THE SOUND.</p>
-          <button className="entry-button" onClick={() => setEntered(true)}>ENTER THE WEBSITE <b>↗</b></button>
+          <a className="entry-button" href="#website" onClick={() => setEntered(true)}>ENTER THE WEBSITE <b>↗</b></a>
           <p className="entry-subline">A DISTINCT SOUND. AN UNDERGROUND MINDSET.</p>
         </div>
         <div className="entry-footer"><span>DJ VAN HARDEN</span><i /> <span>UNDERGROUND DNA</span></div>
       </section>
-      <main className={"main-site " + (entered ? "main-site--visible" : "")} aria-hidden={!entered}>
+      <main id="website" className={"main-site " + (entered ? "main-site--visible" : "")} aria-hidden={!entered}>
         <header className="site-header">
           <a className="brand" href="#home" aria-label="DJ Van Harden home"><Image src="/van-harden-logo.svg" alt="DJ Van Harden" width={190} height={58} priority /></a>
           <nav aria-label="Main navigation"><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="#booking">BOOKING</a></nav>
