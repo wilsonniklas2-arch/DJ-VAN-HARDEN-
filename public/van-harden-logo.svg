@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">DJ VAN HARDEN — Underground DNA</title><desc id="desc">Industrial metallic wordmark with red equalizer accents.</desc>
+<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a9a9a9"/><stop offset="1" stop-color="#555"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#d62929" stroke-width="7" filter="url(#glow)"><path d="M36 64h52l-30 30H6M1164 64h-52l30 30h52"/></g>
+<g fill="url(#steel)" font-family="Arial,Helvetica,sans-serif" font-weight="900" text-anchor="middle"><text x="600" y="177" font-size="138" letter-spacing="-8">VAN HARDEN</text><text x="600" y="230" font-size="31" letter-spacing="16" fill="#d7d7d7">DJ • UNDERGROUND</text></g>
+<g transform="translate(390 270)" fill="#d62929"><rect x="0" y="25" width="14" height="28"/><rect x="25" y="9" width="14" height="44"/><rect x="50" y="0" width="14" height="53"/><rect x="75" y="16" width="14" height="37"/><rect x="100" y="29" width="14" height="24"/></g>
+<g transform="translate(700 270)" fill="#bdbdbd"><rect x="0" y="29" width="14" height="24"/><rect x="25" y="16" width="14" height="37"/><rect x="50" y="0" width="14" height="53"/><rect x="75" y="9" width="14" height="44"/><rect x="100" y="25" width="14" height="28"/></g>
+<text x="600" y="315" fill="#d62929" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" letter-spacing="13" text-anchor="middle">UNDERGROUND DNA</text>
+</svg>
