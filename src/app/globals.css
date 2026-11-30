@@ -115,3 +115,30 @@ button{font:inherit}
 @media(max-height:700px) and (max-width:700px){
  .entry-hotspot{top:73.2%;height:8.4%}
 }
+
+
+/* Final portrait entry layout: artwork is the complete background; copy is live HTML */
+.entry-screen{height:100svh;height:100dvh;min-height:0;background:#030304}
+.entry-poster{object-fit:cover!important;object-position:center center;z-index:0}
+.entry-copy{position:absolute;inset:0;z-index:1;pointer-events:none;color:#fff}
+.entry-kicker{position:absolute;top:12%;left:0;width:100%;margin:0;text-align:center;font-size:clamp(8px,1.1vw,10px);font-weight:800;letter-spacing:.22em;text-shadow:0 2px 14px #000}
+.entry-actions{position:absolute;left:0;right:0;top:72%;display:flex;flex-direction:column;align-items:center;gap:clamp(13px,2vh,22px);padding:0 6vw;text-align:center}
+.entry-slogan{display:flex;align-items:center;justify-content:center;gap:11px;margin:0;font-size:clamp(8px,1.15vw,10px);font-weight:800;letter-spacing:.19em;text-shadow:0 2px 12px #000}
+.entry-slogan i,.entry-footer i{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#df303b;box-shadow:0 0 14px #df303b}
+.entry-button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:22px;width:min(82vw,470px);min-height:64px;padding:16px 22px;border:1px solid rgba(255,255,255,.9);background:rgba(5,5,6,.84);color:#fff;font-size:clamp(9px,1.25vw,11px);font-weight:800;letter-spacing:.22em;cursor:pointer;box-shadow:0 12px 38px rgba(0,0,0,.45);backdrop-filter:blur(5px)}
+.entry-button b{font-size:17px;color:#ff5961}
+.entry-button:active{background:rgba(120,12,20,.95)}
+.entry-tagline{margin:0;font-size:clamp(7px,1vw,9px);letter-spacing:.17em;text-shadow:0 2px 12px #000}
+.entry-footer{position:absolute;bottom:4.5%;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:clamp(7px,.9vw,8px);font-weight:800;letter-spacing:.18em;text-shadow:0 2px 12px #000}
+@media(max-width:700px){
+ .entry-poster{object-fit:cover!important;object-position:center center}
+ .entry-kicker{top:13%;font-size:7px;letter-spacing:.16em}
+ .entry-actions{top:71%;gap:clamp(12px,1.8vh,18px);padding:0 5vw}
+ .entry-slogan{font-size:7px;letter-spacing:.12em}
+ .entry-button{width:86vw;min-height:58px;padding:15px 14px;font-size:9px;letter-spacing:.16em}
+ .entry-tagline{font-size:7px;letter-spacing:.1em}
+ .entry-footer{bottom:max(4%,env(safe-area-inset-bottom));font-size:6px;letter-spacing:.13em}
+}
+@media(max-height:720px) and (max-width:700px){
+ .entry-kicker{top:9%}.entry-actions{top:69%;gap:11px}.entry-button{min-height:52px}.entry-footer{bottom:3%}
+}
