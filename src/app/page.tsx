@@ -10,18 +10,23 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
     <main className="entry-screen" aria-label="DJ Van Harden — Underground DNA">
       <Image
         className="entry-poster"
-        src="/images/dj-van-harden-entry-portrait.webp"
-        alt="DJ Van Harden — Underground DNA"
+        src="/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png"
+        alt="DJ Van Harden — Underground DNA artwork"
         fill
         priority
         sizes="100vw"
       />
-      <button
-        className="entry-hotspot"
-        type="button"
-        onClick={onEnter}
-        aria-label="Enter the website"
-      />
+      <div className="entry-copy">
+        <p className="entry-kicker">INDEPENDENT ELECTRONIC MUSIC</p>
+        <div className="entry-actions">
+          <p className="entry-slogan"><i /> NO COMPROMISE. JUST THE SOUND.</p>
+          <button className="entry-button" type="button" onClick={onEnter}>
+            <span>ENTER THE WEBSITE</span><b>↗</b>
+          </button>
+          <p className="entry-tagline">A DISTINCT SOUND. AN UNDERGROUND MINDSET.</p>
+        </div>
+        <p className="entry-footer">DJ VAN HARDEN <i /> UNDERGROUND DNA</p>
+      </div>
     </main>
   );
 }
