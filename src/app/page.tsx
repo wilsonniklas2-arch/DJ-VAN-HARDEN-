@@ -7,23 +7,21 @@ const soundCloudProfile = "https://soundcloud.com/user-935234407";
 
 function EntryScreen({ onEnter }: { onEnter: () => void }) {
   return (
-    <main className="entry-screen">
-      <div className="entry-backdrop" aria-hidden="true" />
-      <div className="entry-artwork" aria-hidden="true" />
-      <div className="entry-overlay" aria-hidden="true" />
-      <div className="entry-content">
-        <p className="entry-kicker">INDEPENDENT ELECTRONIC MUSIC</p>
-        <div className="entry-center">
-          <p className="entry-pretitle"><i /> NO COMPROMISE. JUST THE SOUND.</p>
-          <button className="entry-button" onClick={onEnter}>
-            <span>ENTER THE WEBSITE</span><b>↗</b>
-          </button>
-          <p className="entry-tagline">A DISTINCT SOUND. AN UNDERGROUND MINDSET.</p>
-        </div>
-        <footer className="entry-bottom">
-          <span>DJ VAN HARDEN</span><i /><span>UNDERGROUND DNA</span>
-        </footer>
-      </div>
+    <main className="entry-screen" aria-label="DJ Van Harden — Underground DNA">
+      <Image
+        className="entry-poster"
+        src="/images/dj-van-harden-entry-portrait.webp"
+        alt="DJ Van Harden — Underground DNA"
+        fill
+        priority
+        sizes="100vw"
+      />
+      <button
+        className="entry-hotspot"
+        type="button"
+        onClick={onEnter}
+        aria-label="Enter the website"
+      />
     </main>
   );
 }
