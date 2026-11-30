@@ -21,14 +21,20 @@ button{font:inherit}
 /* Main site */
 .main-site{animation:siteReveal .7s ease both}
 @keyframes siteReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.site-header{height:88px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;position:absolute;inset:0 0 auto;z-index:5;border-bottom:1px solid var(--line);background:rgba(5,5,6,.78);backdrop-filter:blur(16px)}
+.site-header{height:88px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;position:absolute;inset:0 0 auto;z-index:5;border-bottom:1px solid var(--line);background:rgba(5,5,6,.78);backdrop-filter:blur(16px)}
+.header-brand-group{display:flex;align-items:center;gap:clamp(14px,2vw,28px);min-width:0}
 .brand img{width:154px;height:auto;display:block}
-.brand-return{border:0;background:transparent;padding:0;cursor:pointer}
-.site-header nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,40px)}
-.site-header nav a,.intro-nav,.header-sound{font-size:9px;font-weight:700;letter-spacing:.2em;color:#d0ccca;transition:color .2s}
+.brand-return{border:0;background:transparent;padding:0;cursor:pointer;flex:0 0 auto}
+.site-header nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);flex:0 0 auto}
+.site-header nav a,.intro-nav{font-size:9px;font-weight:700;letter-spacing:.2em;color:#d0ccca;transition:color .2s}
 .site-header nav a:hover,.intro-nav:hover,.header-sound:hover{color:#fff}
 .intro-nav{border:0;background:transparent;padding:10px 0;cursor:pointer;color:#f2f0eb}
-.header-sound{border:1px solid #655d5b;padding:13px 16px}.header-sound span{color:var(--red);margin-left:12px}
+.header-sound{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);padding:10px 12px;color:#dedbd8;font-size:8px;font-weight:800;letter-spacing:.14em;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.header-sound:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.header-sound b{color:var(--red);font-size:12px;font-weight:700}
+.soundcloud-mark{display:inline-flex;align-items:flex-end;gap:2px;height:12px;margin:0!important}
+.soundcloud-mark i{display:block;width:3px;border-radius:3px;background:var(--red);margin:0!important}
+.soundcloud-mark i:nth-child(1){height:4px}.soundcloud-mark i:nth-child(2){height:7px}.soundcloud-mark i:nth-child(3){height:10px}.soundcloud-mark i:nth-child(4){height:6px}
 .main-hero{min-height:760px;height:100svh;max-height:1100px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:130px 7vw 34px;background:#080708;isolation:isolate}
 .main-hero-image{position:absolute;inset:0;opacity:.82}
 .main-hero-image img{object-fit:cover!important;object-position:center 46%!important;filter:brightness(.62) saturate(.88)!important}
@@ -65,7 +71,7 @@ button{font:inherit}
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 6vw;border-top:1px solid var(--line);color:#777;font-size:8px;letter-spacing:.17em}
 .footer-brand{font-weight:900;color:#eee;letter-spacing:.1em}.site-footer a:hover{color:#fff}
 @media(max-width:700px){
- .site-header{height:72px;padding:0 5vw}.brand img{width:112px}.site-header nav{gap:12px}.site-header nav a,.intro-nav{font-size:7px;letter-spacing:.1em}.header-sound{display:none}
+ .site-header{height:72px;padding:0 3.5vw;gap:10px}.header-brand-group{gap:9px}.brand img{width:clamp(82px,23vw,108px)}.site-header nav{gap:clamp(8px,2.4vw,13px)}.site-header nav a{font-size:7px;letter-spacing:.08em}.intro-nav{display:none}.header-sound{gap:5px;padding:8px 7px;font-size:6px;letter-spacing:.07em}.header-sound b{font-size:10px}.soundcloud-mark{height:10px;gap:1px}.soundcloud-mark i{width:2px}
  .main-hero{min-height:100svh;min-height:100dvh;height:100svh;height:100dvh;padding:105px 7vw 30px}
  .main-hero-image{opacity:.86}.main-hero-image img{object-position:center center!important;filter:brightness(.58) saturate(.9)!important}
  .main-hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.38) 55%,rgba(0,0,0,.56)),linear-gradient(0deg,#070708 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.15) 78%,rgba(0,0,0,.7) 100%)}
