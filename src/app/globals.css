@@ -142,3 +142,14 @@ button{font:inherit}
 @media(max-height:720px) and (max-width:700px){
  .entry-kicker{top:9%}.entry-actions{top:69%;gap:11px}.entry-button{min-height:52px}.entry-footer{bottom:3%}
 }
+
+
+/* Clean entry gate: full-screen artwork with one unmistakable live CTA */
+.entry-screen{position:relative!important;display:block!important;width:100%!important;height:100svh!important;height:100dvh!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#030304!important;isolation:isolate}
+.entry-poster{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important}
+.entry-enter{position:absolute!important;z-index:5!important;left:50%!important;bottom:max(9%,calc(env(safe-area-inset-bottom) + 34px))!important;transform:translateX(-50%)!important;width:min(84%,440px)!important;min-height:62px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;padding:16px 20px!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:0!important;background:rgba(5,5,7,.88)!important;color:#fff!important;font:800 10px/1.2 Arial,sans-serif!important;letter-spacing:.24em!important;text-align:center!important;text-shadow:0 1px 8px #000!important;box-shadow:0 12px 35px rgba(0,0,0,.5)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;cursor:pointer!important;pointer-events:auto!important;-webkit-tap-highlight-color:transparent}
+.entry-enter span{color:#ff414d;font-size:19px;line-height:1}
+.entry-enter:active{background:rgba(105,10,18,.96)!important}
+.entry-enter:focus-visible{outline:2px solid #fff!important;outline-offset:5px}
+@media(min-width:701px){.entry-poster{object-fit:cover!important}.entry-enter{bottom:8%!important;width:min(38%,440px)!important}}
+@media(max-height:700px) and (max-width:700px){.entry-enter{bottom:max(7%,calc(env(safe-area-inset-bottom) + 22px))!important;min-height:54px!important}}
