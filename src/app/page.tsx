@@ -16,17 +16,9 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
         priority
         sizes="100vw"
       />
-      <div className="entry-copy">
-        <p className="entry-kicker">INDEPENDENT ELECTRONIC MUSIC</p>
-        <div className="entry-actions">
-          <p className="entry-slogan"><i /> NO COMPROMISE. JUST THE SOUND.</p>
-          <button className="entry-button" type="button" onClick={onEnter}>
-            <span>ENTER THE WEBSITE</span><b>↗</b>
-          </button>
-          <p className="entry-tagline">A DISTINCT SOUND. AN UNDERGROUND MINDSET.</p>
-        </div>
-        <p className="entry-footer">DJ VAN HARDEN <i /> UNDERGROUND DNA</p>
-      </div>
+      <button className="entry-enter" type="button" onClick={onEnter} aria-label="Enter the DJ Van Harden website">
+        ENTER THE WEBSITE <span aria-hidden="true">↗</span>
+      </button>
     </main>
   );
 }
