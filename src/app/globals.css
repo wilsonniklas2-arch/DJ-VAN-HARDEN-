@@ -502,3 +502,86 @@ html{scroll-padding-top:100px}
     background-size:cover!important;
   }
 }
+
+
+/* THE SOUND — visual polish pass: calmer headline, cinematic crop, integrated player */
+.sound-section{
+  background-position:center 42%!important;
+}
+.sound-section .section-layout{
+  position:relative;
+}
+.sound-section .section-main{
+  position:relative;
+  isolation:isolate;
+}
+.sound-section .section-main::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  left:-7vw;
+  right:-5vw;
+  top:-42px;
+  height:clamp(300px,38vw,460px);
+  background:
+    linear-gradient(90deg,rgba(3,3,5,.82) 0%,rgba(3,3,5,.58) 58%,rgba(3,3,5,.12) 100%),
+    linear-gradient(180deg,rgba(3,3,5,.44),rgba(3,3,5,.12) 76%,transparent);
+  filter:blur(8px);
+}
+.sound-section .red-label{
+  text-shadow:0 2px 18px rgba(0,0,0,.9);
+}
+.sound-section .section-main h2{
+  text-shadow:0 4px 28px rgba(0,0,0,.72);
+}
+.sound-section .section-copy{
+  color:#d0c9c7;
+  text-shadow:0 2px 14px rgba(0,0,0,.95);
+}
+.sound-section .sound-experience{
+  background:linear-gradient(135deg,rgba(8,8,10,.48),rgba(5,5,7,.62))!important;
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);
+}
+.sound-section .sound-player{
+  background:linear-gradient(145deg,rgba(18,18,20,.78),rgba(5,5,7,.84))!important;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  border-color:rgba(255,255,255,.3);
+}
+.sound-section .sound-player-brand{
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
+}
+.sound-section .outline-link{
+  background:rgba(5,5,7,.32);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.sound-section .sound-stripe{
+  text-shadow:0 2px 12px rgba(0,0,0,.9);
+}
+@media(max-width:700px){
+  .sound-section{
+    background-position:center 34%!important;
+  }
+  .sound-section .section-main::before{
+    left:-7vw;
+    right:-7vw;
+    top:-28px;
+    height:340px;
+    background:
+      linear-gradient(90deg,rgba(3,3,5,.76),rgba(3,3,5,.52)),
+      linear-gradient(180deg,rgba(3,3,5,.38),rgba(3,3,5,.08) 78%,transparent);
+    filter:blur(7px);
+  }
+  .sound-section .section-main h2{
+    text-shadow:0 5px 26px rgba(0,0,0,.88);
+  }
+  .sound-section .sound-experience{
+    background:linear-gradient(135deg,rgba(8,8,10,.42),rgba(5,5,7,.58))!important;
+  }
+  .sound-section .sound-player{
+    background:linear-gradient(145deg,rgba(18,18,20,.76),rgba(5,5,7,.82))!important;
+  }
+}
