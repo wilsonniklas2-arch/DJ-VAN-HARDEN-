@@ -38,7 +38,7 @@ function MainWebsite() {
 
       <section className="main-hero" id="home">
         <div className="main-hero-image">
-          <Image src="/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png" alt="DJ Van Harden Underground DNA artwork" fill priority sizes="(max-width: 700px) 100vw, 82vw" />
+          <Image src="/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png" alt="DJ Van Harden Underground DNA portrait artwork" fill priority sizes="100vw" />
         </div>
         <div className="main-hero-shade" />
         <div className="hero-top"><span>INDEPENDENT ELECTRONIC MUSIC</span><span>UNDERGROUND DNA / 01</span></div>
