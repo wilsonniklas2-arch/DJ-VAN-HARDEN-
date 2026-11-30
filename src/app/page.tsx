@@ -23,15 +23,15 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
   );
 }
 
-function MainWebsite() {
+function MainWebsite({ onReturn }: { onReturn: () => void }) {
   return (
     <main className="main-site">
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="DJ Van Harden home">
+        <button className="brand brand-return" type="button" onClick={onReturn} aria-label="Zurück zur Startseite">
           <Image src="/van-harden-logo.svg" alt="DJ Van Harden" width={190} height={58} priority />
         </a>
         <nav aria-label="Main navigation">
-          <a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="#booking">BOOKING</a>
+          <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="#booking">BOOKING</a>
         </nav>
         <a className="header-sound" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD <span>↗</span></a>
       </header>
@@ -105,5 +105,5 @@ function MainWebsite() {
 
 export default function HomePage() {
   const [entered, setEntered] = useState(false);
-  return entered ? <MainWebsite /> : <EntryScreen onEnter={() => setEntered(true)} />;
+  return entered ? <MainWebsite onReturn={() => setEntered(false)} /> : <EntryScreen onEnter={() => setEntered(true)} />;
 }
