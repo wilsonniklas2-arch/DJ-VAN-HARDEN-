@@ -33,7 +33,7 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
           </button>
           <a className="header-sound" href={soundCloudProfile} target="_blank" rel="noreferrer" aria-label="DJ Van Harden auf SoundCloud öffnen">
             <span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-            <span>SOUNDCLOUD</span><b aria-hidden="true">↗</b>
+            <span>SOUNDCLOUD</span><svg className="header-sound-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" /></svg>
           </a>
         </div>
         <nav aria-label="Main navigation">
