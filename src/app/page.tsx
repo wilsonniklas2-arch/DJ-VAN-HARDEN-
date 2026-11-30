@@ -29,7 +29,7 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
       <header className="site-header">
         <button className="brand brand-return" type="button" onClick={onReturn} aria-label="Zurück zur Startseite">
           <Image src="/van-harden-logo.svg" alt="DJ Van Harden" width={190} height={58} priority />
-        </a>
+        </button>
         <nav aria-label="Main navigation">
           <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="#booking">BOOKING</a>
         </nav>
