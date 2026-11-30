@@ -282,3 +282,35 @@ html{scroll-padding-top:100px}
     opacity:.76;
   }
 }
+
+
+/* ARTIST SECTION — separate the artwork from the headline so both read clearly */
+.artist-section::before{
+  background-size:min(100%, 1120px) auto;
+  background-position:center 105px;
+  background-repeat:no-repeat;
+  opacity:.78;
+  filter:brightness(.88) saturate(1);
+}
+.artist-section .section-layout{
+  margin-top:clamp(390px, 48vw, 590px);
+}
+.artist-section::after{
+  background:
+    linear-gradient(180deg,rgba(5,5,6,.05) 0%,rgba(5,5,6,.08) 34%,rgba(5,5,6,.88) 57%,rgba(5,5,6,.98) 100%),
+    linear-gradient(90deg,rgba(5,5,6,.25),rgba(5,5,6,.18));
+}
+@media(max-width:700px){
+  .artist-section::before{
+    background-size:100% auto;
+    background-position:center 86px;
+    opacity:.82;
+  }
+  .artist-section .section-layout{
+    margin-top:clamp(330px, 88vw, 440px);
+  }
+  .artist-section::after{
+    background:
+      linear-gradient(180deg,rgba(5,5,6,.02) 0%,rgba(5,5,6,.08) 38%,rgba(5,5,6,.94) 62%,rgba(5,5,6,.99) 100%);
+  }
+}
