@@ -369,3 +369,47 @@ html{scroll-padding-top:100px}
 .player-bottomline{font-size:8px;font-weight:800;letter-spacing:.16em;color:#9a9392}
 .sound-player-note{max-width:760px;margin:14px auto 0;text-align:right;font-size:8px;font-weight:800;letter-spacing:.24em;color:#a49c9a}
 @media(max-width:700px){.sound-experience{margin-top:30px;padding:12px}.player-topline{font-size:6px;letter-spacing:.12em}.sound-player-brand{max-width:300px;margin:16px auto}.player-session{align-items:flex-start;flex-direction:column;gap:10px}.player-track{align-items:flex-start;flex-direction:column}.player-equalizer{height:30px}.player-bottomline{font-size:6px;letter-spacing:.1em}.sound-player-note{font-size:7px;text-align:left;letter-spacing:.16em}}
+
+
+/* THE SOUND — use the user's uploaded club background artwork */
+.sound-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#080809;
+}
+.sound-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:
+    linear-gradient(90deg,rgba(5,5,7,.74) 0%,rgba(5,5,7,.48) 48%,rgba(5,5,7,.72) 100%),
+    linear-gradient(180deg,rgba(5,5,7,.28) 0%,rgba(5,5,7,.1) 40%,rgba(5,5,7,.72) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  filter:saturate(1.05) contrast(1.06);
+}
+.sound-section::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,7,.12),rgba(5,5,7,.24) 55%,rgba(5,5,7,.58));
+}
+.sound-experience{
+  background:rgba(5,5,7,.28);
+  backdrop-filter:blur(1.5px);
+}
+@media(max-width:700px){
+  .sound-section::before{
+    background-position:center center;
+    background-size:cover;
+  }
+  .sound-section::after{
+    background:linear-gradient(90deg,rgba(5,5,7,.58),rgba(5,5,7,.38)),linear-gradient(180deg,rgba(5,5,7,.16),rgba(5,5,7,.62));
+  }
+}
