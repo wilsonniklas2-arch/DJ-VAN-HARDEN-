@@ -264,3 +264,21 @@ html{scroll-padding-top:100px}
       linear-gradient(0deg,rgba(5,5,6,.52),rgba(5,5,6,.16) 48%,rgba(5,5,6,.48));
   }
 }
+
+
+/* FINAL ARTIST BACKGROUND FIT — keep the complete VAN HARDEN mark visible */
+.artist-section::before{
+  background-size:contain;
+  background-position:center center;
+  background-repeat:no-repeat;
+  opacity:.72;
+  filter:brightness(.9) saturate(1);
+}
+@media(max-width:700px){
+  .artist-section::before{
+    background-size:100% auto;
+    background-position:center center;
+    background-repeat:no-repeat;
+    opacity:.76;
+  }
+}
