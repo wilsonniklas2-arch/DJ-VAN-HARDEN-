@@ -484,3 +484,52 @@ html{scroll-padding-top:100px}
     background:linear-gradient(145deg,rgba(18,18,20,.76),rgba(5,5,7,.82));
   }
 }
+
+
+/* MOBILE HOTFIX — restore full-width THE SOUND layout */
+@media(max-width:700px){
+  .sound-section .section-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:26px!important;
+    width:100%!important;
+    margin:42px 0 0!important;
+    align-items:start!important;
+  }
+  .sound-section .section-index{
+    width:100%!important;
+    margin:0!important;
+  }
+  .sound-section .section-main{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .sound-section .section-main h2{
+    width:100%!important;
+    max-width:100%!important;
+    font-size:clamp(42px,10.8vw,72px)!important;
+    line-height:.9!important;
+    letter-spacing:-.075em!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  .sound-section .section-copy{
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .sound-section .sound-experience{
+    width:100%!important;
+    max-width:100%!important;
+    margin:28px 0 0!important;
+    box-sizing:border-box!important;
+  }
+  .sound-section .sound-player{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
