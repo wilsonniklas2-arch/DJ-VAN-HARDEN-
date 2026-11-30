@@ -87,3 +87,85 @@ button{font:inherit}
  .site-footer{flex-wrap:wrap;justify-content:flex-start;gap:14px 22px;font-size:7px;line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* STEP 3 — persistent, responsive navigation refinement */
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  min-height:88px;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(5,5,6,.88);
+  border-bottom:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(115%);
+  -webkit-backdrop-filter:blur(18px) saturate(115%);
+}
+.site-header nav a,
+.intro-nav{
+  position:relative;
+  padding:12px 0;
+  white-space:nowrap;
+}
+.site-header nav a::after,
+.intro-nav::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:5px;
+  height:1px;
+  background:var(--red);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after,
+.intro-nav:hover::after,
+.intro-nav:focus-visible::after{transform:scaleX(1)}
+.brand-return:focus-visible,
+.header-sound:focus-visible,
+.site-header nav a:focus-visible,
+.intro-nav:focus-visible{
+  outline:1px solid rgba(255,255,255,.8);
+  outline-offset:5px;
+}
+html{scroll-padding-top:100px}
+.content-section{scroll-margin-top:100px}
+#home{scroll-margin-top:0}
+@media(max-width:700px){
+  .site-header{
+    min-height:72px;
+    height:72px;
+    padding-top:env(safe-area-inset-top);
+    padding-left:max(12px,3.5vw);
+    padding-right:max(12px,3.5vw);
+    gap:clamp(8px,2vw,14px);
+  }
+  .header-brand-group{gap:clamp(8px,2.1vw,13px)}
+  .brand img{width:clamp(88px,23vw,112px)}
+  .header-sound{
+    gap:6px;
+    padding:9px 0;
+    font-size:clamp(6px,1.65vw,8px);
+    letter-spacing:.09em;
+  }
+  .header-sound-arrow{width:12px;height:12px}
+  .soundcloud-mark{height:11px;gap:2px}
+  .soundcloud-mark i{width:2.5px}
+  .site-header nav{gap:clamp(9px,2.8vw,15px)}
+  .site-header nav a{font-size:clamp(7px,1.9vw,8px);letter-spacing:.1em;padding:12px 0}
+  html{scroll-padding-top:82px}
+  .content-section{scroll-margin-top:82px}
+}
+@media(max-width:370px){
+  .site-header{padding-left:10px;padding-right:10px;gap:7px}
+  .header-brand-group{gap:7px}
+  .brand img{width:78px}
+  .header-sound{font-size:6px;letter-spacing:.04em;gap:4px}
+  .header-sound-arrow{width:10px;height:10px}
+  .site-header nav{gap:7px}
+  .site-header nav a{font-size:6px;letter-spacing:.06em}
+}
