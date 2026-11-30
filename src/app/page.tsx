@@ -9,6 +9,7 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
   return (
     <main className="entry-screen">
       <div className="entry-backdrop" aria-hidden="true" />
+      <div className="entry-artwork" aria-hidden="true" />
       <div className="entry-overlay" aria-hidden="true" />
       <div className="entry-content">
         <p className="entry-kicker">INDEPENDENT ELECTRONIC MUSIC</p>
