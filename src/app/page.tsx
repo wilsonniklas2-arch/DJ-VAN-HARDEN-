@@ -76,16 +76,22 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
             <p className="red-label">NO DISTRACTIONS. JUST MUSIC.</p>
             <h2>FEEL THE<br /><em>FREQUENCY.</em></h2>
             <p className="section-copy">A direct listening experience. The independent VAN HARDEN player is being prepared — separate from SoundCloud.</p>
-            <div className="sound-player" aria-label="DJ Van Harden independent music player">
-              <div className="sound-player-brand">
-                <Image src="/van-harden-player-logo.svg" alt="DJ Van Harden — Underground DNA" width={720} height={216} />
+            <div className="sound-experience">
+              <div className="sound-atmosphere" aria-hidden="true"><span className="laser laser-one" /><span className="laser laser-two" /><span className="club-beam beam-one" /><span className="club-beam beam-two" /><span className="atmosphere-grid" /></div>
+              <div className="sound-player" aria-label="DJ Van Harden independent music player">
+                <div className="player-topline"><span>VH / AUDIO SYSTEM</span><span>01 — INDEPENDENT PLAYER</span></div>
+                <div className="sound-player-brand">
+                  <Image src="/van-harden-player-logo.svg" alt="DJ Van Harden — Underground DNA" width={720} height={216} />
+                </div>
+                <div className="player-session"><span className="sound-player-kicker">THE UNDERGROUND SESSION</span><span className="player-live"><i /> SYSTEM STANDBY</span></div>
+                <div className="player-track">
+                  <div className="player-track-copy"><strong>DJ VAN HARDEN</strong><span>INDEPENDENT AUDIO PLAYER</span></div>
+                  <div className="player-equalizer" aria-hidden="true">{[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map((bar) => <i key={bar} />)}</div>
+                </div>
+                <div className="sound-player-trackline"><i /></div>
+                <div className="player-bottomline"><span>TRACK FILE PENDING</span><span>MANUAL PLAY ONLY</span></div>
               </div>
-              <div className="sound-player-meta">
-                <div><span className="sound-player-kicker">THE UNDERGROUND SESSION</span><strong>DJ VAN HARDEN</strong><span className="sound-player-caption">INDEPENDENT AUDIO PLAYER</span></div>
-                <span className="sound-player-status"><i /> TRACK FILE PENDING</span>
-              </div>
-              <div className="sound-player-trackline"><i /></div>
-              <p className="sound-player-note">PLAYER READY · MP3 WILL BE ADDED NEXT · MANUAL PLAY ONLY</p>
+              <p className="sound-player-note">NO COMPROMISE. JUST THE SOUND.</p>
             </div>
             <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD PROFILE <b>↗</b></a>
           </div>
