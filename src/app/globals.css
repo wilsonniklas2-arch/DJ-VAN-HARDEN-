@@ -216,3 +216,51 @@ html{scroll-padding-top:100px}
       linear-gradient(0deg,rgba(5,5,6,.68),rgba(5,5,6,.32) 50%,rgba(5,5,6,.72));
   }
 }
+
+
+/* ARTIST BACKGROUND — use the new red VAN HARDEN artwork as the actual section backdrop */
+.artist-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#080708;
+}
+.artist-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:url("/images/9A3F06D4-0683-4664-B357-A104A2A32E7A.png");
+  background-size:cover;
+  background-position:center 46%;
+  background-repeat:no-repeat;
+  opacity:.88;
+  filter:brightness(.9) saturate(1.02);
+}
+.artist-section::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,.48) 48%,rgba(5,5,6,.68) 100%),
+    linear-gradient(0deg,rgba(5,5,6,.58) 0%,rgba(5,5,6,.18) 42%,rgba(5,5,6,.5) 100%);
+}
+.artist-section .section-head,
+.artist-section .section-layout{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px){
+  .artist-section::before{
+    background-position:center center;
+    opacity:.82;
+    filter:brightness(.86) saturate(1);
+  }
+  .artist-section::after{
+    background:
+      linear-gradient(90deg,rgba(5,5,6,.66),rgba(5,5,6,.48)),
+      linear-gradient(0deg,rgba(5,5,6,.52),rgba(5,5,6,.16) 48%,rgba(5,5,6,.48));
+  }
+}
