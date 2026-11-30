@@ -75,8 +75,19 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
           <div className="section-main">
             <p className="red-label">NO DISTRACTIONS. JUST MUSIC.</p>
             <h2>FEEL THE<br /><em>FREQUENCY.</em></h2>
-            <p className="section-copy">Discover the sound of DJ Van Harden on the official SoundCloud profile.</p>
-            <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">LISTEN ON SOUNDCLOUD <b>↗</b></a>
+            <p className="section-copy">A direct listening experience. The independent VAN HARDEN player is being prepared — separate from SoundCloud.</p>
+            <div className="sound-player" aria-label="DJ Van Harden independent music player">
+              <div className="sound-player-brand">
+                <Image src="/van-harden-player-logo.svg" alt="DJ Van Harden — Underground DNA" width={720} height={216} />
+              </div>
+              <div className="sound-player-meta">
+                <div><span className="sound-player-kicker">THE UNDERGROUND SESSION</span><strong>DJ VAN HARDEN</strong><span className="sound-player-caption">INDEPENDENT AUDIO PLAYER</span></div>
+                <span className="sound-player-status"><i /> TRACK FILE PENDING</span>
+              </div>
+              <div className="sound-player-trackline"><i /></div>
+              <p className="sound-player-note">PLAYER READY · MP3 WILL BE ADDED NEXT · MANUAL PLAY ONLY</p>
+            </div>
+            <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD PROFILE <b>↗</b></a>
           </div>
         </div>
         <div className="sound-stripe"><span>VH</span><i /><span>UNDERGROUND DNA</span><a href={soundCloudProfile} target="_blank" rel="noreferrer">OPEN PROFILE ↗</a></div>
