@@ -65,9 +65,6 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
             <h2>BUILT FOR<br /><em>THE NIGHT.</em></h2>
             <p className="section-copy">Independent electronic music. A distinct sound and an uncompromising underground mindset.</p>
           </div>
-          <div className="artist-art">
-            <Image src="/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png" alt="Van Harden visual identity" width={1200} height={675} sizes="(max-width: 700px) 90vw, 42vw" />
-          </div>
         </div>
       </section>
 
