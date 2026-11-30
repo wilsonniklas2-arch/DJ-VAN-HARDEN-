@@ -533,3 +533,91 @@ html{scroll-padding-top:100px}
     box-sizing:border-box!important;
   }
 }
+
+
+/* DEFINITIVE MOBILE LAYOUT FIX — THE SOUND */
+@media screen and (max-width: 700px) {
+  #sound.content-section.sound-section {
+    padding-left: 7vw !important;
+    padding-right: 7vw !important;
+    overflow-x: clip !important;
+  }
+  #sound .section-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 42px 0 0 !important;
+    padding: 0 !important;
+  }
+  #sound .section-index {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 28px !important;
+    padding: 0 !important;
+  }
+  #sound .section-main {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  #sound .section-main > .red-label,
+  #sound .section-main > h2,
+  #sound .section-main > .section-copy,
+  #sound .section-main > .sound-experience,
+  #sound .section-main > .outline-link {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+  #sound .section-main > h2 {
+    font-size: clamp(42px, 11vw, 58px) !important;
+    line-height: .9 !important;
+    letter-spacing: -.075em !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #sound .section-main > .section-copy {
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+  }
+  #sound .sound-experience {
+    padding: 12px !important;
+    margin-top: 28px !important;
+  }
+  #sound .sound-player {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px 14px !important;
+  }
+  #sound .sound-player-brand {
+    width: 100% !important;
+    max-width: 260px !important;
+  }
+  #sound .sound-player-brand img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  #sound .sound-stripe {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
