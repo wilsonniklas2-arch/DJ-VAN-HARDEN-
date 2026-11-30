@@ -413,3 +413,53 @@ html{scroll-padding-top:100px}
     background:linear-gradient(90deg,rgba(5,5,7,.58),rgba(5,5,7,.38)),linear-gradient(180deg,rgba(5,5,7,.16),rgba(5,5,7,.62));
   }
 }
+
+
+/* THE SOUND — full-section background treatment (final override) */
+.sound-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#080809;
+  background-image:
+    linear-gradient(90deg,rgba(5,5,7,.54) 0%,rgba(5,5,7,.32) 48%,rgba(5,5,7,.56) 100%),
+    linear-gradient(180deg,rgba(5,5,7,.22) 0%,rgba(5,5,7,.12) 42%,rgba(5,5,7,.48) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-attachment:scroll;
+}
+.sound-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,7,.08),rgba(5,5,7,.16) 56%,rgba(5,5,7,.42));
+}
+.sound-section::after{
+  content:none;
+}
+.sound-section .section-head,
+.sound-section .section-layout,
+.sound-section .sound-stripe{
+  position:relative;
+  z-index:1;
+}
+.sound-section .sound-experience{
+  background:rgba(5,5,7,.16);
+  border-color:rgba(255,255,255,.2);
+  backdrop-filter:blur(1px);
+  -webkit-backdrop-filter:blur(1px);
+}
+@media(max-width:700px){
+  .sound-section{
+    background-position:center center;
+    background-size:cover;
+    background-image:
+      linear-gradient(90deg,rgba(5,5,7,.48),rgba(5,5,7,.3)),
+      linear-gradient(180deg,rgba(5,5,7,.18),rgba(5,5,7,.48)),
+      url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png");
+  }
+}
