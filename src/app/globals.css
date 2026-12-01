@@ -1892,3 +1892,58 @@ html{scroll-padding-top:100px}
     background-repeat:no-repeat!important;
   }
 }
+
+
+/* FINAL ART DIRECTION — distinct artwork per section.
+   Sound/player intentionally excluded: its approved design and backdrop stay untouched. */
+#artist.artist-section{
+  position:relative!important;
+  isolation:isolate!important;
+  background-color:#080708!important;
+  background-image:
+    linear-gradient(180deg,rgba(5,4,7,.16),rgba(5,4,7,.24) 54%,rgba(5,4,7,.48)),
+    url("/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png")!important;
+  background-size:cover!important;
+  background-position:center 38%!important;
+  background-repeat:no-repeat!important;
+}
+#artist.artist-section::before{display:none!important;content:none!important}
+#artist.artist-section::after{
+  background:linear-gradient(90deg,rgba(4,4,6,.22),rgba(4,4,6,.04) 50%,rgba(4,4,6,.22))!important;
+}
+
+/* Booking form: one continuous atmospheric backdrop, never tiled/repeated.
+   Artwork is deliberately cropped before the oversized lower lettering. */
+.booking-page{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#080708!important;
+  background-image:none!important;
+}
+.booking-page::before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(180deg,rgba(5,4,7,.2),rgba(5,4,7,.26) 58%,rgba(5,4,7,.42)),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center center / cover no-repeat!important;
+}
+.booking-backdrop{display:none!important}
+.booking-header,.booking-intro,.booking-form-section,.booking-footer{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  #artist.artist-section{
+    background-position:center 34%!important;
+    background-size:cover!important;
+  }
+  .booking-page::before{
+    background:
+      linear-gradient(180deg,rgba(5,4,7,.18),rgba(5,4,7,.24) 58%,rgba(5,4,7,.4)),
+      url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center center / cover no-repeat!important;
+  }
+}
