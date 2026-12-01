@@ -2156,3 +2156,15 @@ html{scroll-padding-top:100px}
   background:linear-gradient(90deg,rgba(5,3,7,.10),rgba(5,3,7,.015) 50%,rgba(5,3,7,.10))!important;
 }
 #sound.content-section.sound-section>*{position:relative!important;z-index:1!important}
+
+
+/* SOUND ATMOSPHERE FILL — soften the empty dark center with restrained club haze.
+   Background overlay only: player, logo, controls, typography and layout remain unchanged. */
+#sound.content-section.sound-section::after{
+  background:
+    radial-gradient(ellipse 78% 34% at 50% 43%, rgba(112,12,27,.34) 0%, rgba(78,8,23,.20) 38%, transparent 76%),
+    radial-gradient(ellipse 42% 28% at 18% 58%, rgba(105,20,92,.18) 0%, transparent 76%),
+    radial-gradient(ellipse 44% 30% at 84% 58%, rgba(154,48,13,.18) 0%, transparent 78%),
+    radial-gradient(ellipse 70% 22% at 50% 78%, rgba(190,24,31,.16) 0%, transparent 75%),
+    linear-gradient(90deg,rgba(5,3,7,.08),rgba(5,3,7,.01) 50%,rgba(5,3,7,.08))!important;
+}
