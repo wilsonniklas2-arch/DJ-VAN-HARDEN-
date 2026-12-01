@@ -1232,3 +1232,93 @@ html{scroll-padding-top:100px}
   #sound .player-controls{margin:15px 0 9px!important}
   #sound .soundcloud-cta{margin-top:20px!important;font-size:7px!important}
 }
+
+
+/* BOOKING + FOOTER — continue THE SOUND's full-bleed club atmosphere to page end */
+#booking.content-section.booking-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  color:#f2f0eb!important;
+  background:#080809!important;
+  border-top:1px solid rgba(255,255,255,.16)!important;
+}
+#booking.content-section.booking-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png");
+  background-size:100% 100%;
+  background-position:center center;
+  background-repeat:no-repeat;
+  opacity:1;
+  filter:none;
+}
+#booking.content-section.booking-section::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.10) 36%,rgba(0,0,0,.35) 100%),
+    linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.08) 52%,rgba(0,0,0,.25));
+}
+#booking .section-head,
+#booking .section-layout{position:relative;z-index:1}
+#booking .section-head{color:rgba(238,240,241,.72)!important}
+#booking .section-head span:first-child,
+#booking .red-label{color:#e23b47!important}
+#booking .section-index{color:rgba(226,231,234,.58)!important}
+#booking .section-main h2{color:#f4f2ef!important;text-shadow:0 8px 35px rgba(0,0,0,.55)!important}
+#booking .section-main h2 em{color:rgba(226,230,233,.58)!important}
+#booking .section-copy{color:rgba(235,237,239,.78)!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important}
+#booking .outline-link{
+  border:0!important;
+  border-bottom:1px solid rgba(232,238,242,.52)!important;
+  border-radius:0!important;
+  padding:15px 0!important;
+  background:transparent!important;
+  color:#f2f0eb!important;
+  box-shadow:none!important;
+}
+#booking .outline-link b{color:#e23b47!important}
+#booking .outline-link:hover{
+  border-color:#fff!important;
+  background:transparent!important;
+  color:#fff!important;
+}
+.site-footer{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:18px 26px!important;
+  padding:30px 7vw 34px!important;
+  border-top:1px solid rgba(255,255,255,.2)!important;
+  background:#070708!important;
+  color:rgba(226,230,233,.52)!important;
+  font-size:8px!important;
+  letter-spacing:.17em!important;
+}
+.site-footer .footer-brand{color:#f1f0ed!important}
+.site-footer a{transition:color .2s ease}
+.site-footer a:hover{color:#fff!important}
+@media(max-width:700px){
+  #booking.content-section.booking-section{
+    padding:72px 7vw 84px!important;
+  }
+  #booking.content-section.booking-section::before{
+    background-size:cover;
+    background-position:center center;
+  }
+  #booking.content-section.booking-section::after{
+    background:
+      linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.12) 35%,rgba(0,0,0,.5)),
+      linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.12));
+  }
+  #booking .section-layout{margin-top:58px!important}
+  .site-footer{padding:27px 7vw 32px!important;gap:14px 20px!important}
+}
