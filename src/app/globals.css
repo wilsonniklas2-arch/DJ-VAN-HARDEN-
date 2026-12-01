@@ -3149,3 +3149,99 @@ html{scroll-padding-top:100px}
   .booking-form .booking-message{padding:14px 13px 10px!important}
   .booking-form-section::before{inset:0 -7vw!important}
 }
+
+
+/* BOOKING FORM — FULL-HEIGHT VISUAL FINISH.
+   Correct the previous pass: carry the club palette and artwork atmosphere
+   through every form group, message field, action area and footer.
+   CSS only. Do not change form markup, language options, validation or behavior. */
+.booking-form-section{
+  background:
+    radial-gradient(ellipse 92% 420px at 8% 12%,rgba(173,16,43,.22),transparent 72%),
+    radial-gradient(ellipse 88% 480px at 94% 34%,rgba(122,19,112,.20),transparent 72%),
+    radial-gradient(ellipse 92% 460px at 18% 66%,rgba(193,28,44,.20),transparent 74%),
+    radial-gradient(ellipse 86% 420px at 88% 94%,rgba(118,22,105,.20),transparent 72%),
+    linear-gradient(180deg,rgba(20,7,17,.10),rgba(9,6,13,.06) 48%,rgba(17,6,16,.14))!important;
+}
+.booking-form-section::before{
+  inset:-4% -8vw!important;
+  background:
+    radial-gradient(ellipse 72% 280px at 4% 8%,rgba(224,29,55,.22),transparent 74%),
+    radial-gradient(ellipse 70% 330px at 96% 28%,rgba(167,27,132,.20),transparent 74%),
+    radial-gradient(ellipse 78% 360px at 14% 52%,rgba(203,30,45,.20),transparent 74%),
+    radial-gradient(ellipse 74% 320px at 92% 78%,rgba(154,27,112,.20),transparent 74%),
+    radial-gradient(ellipse 80% 260px at 50% 100%,rgba(229,66,34,.13),transparent 76%)!important;
+  filter:blur(8px)!important;
+}
+.booking-form-grid>label,
+.booking-form .booking-message{
+  border:1px solid rgba(244,91,111,.30)!important;
+  border-left:2px solid rgba(238,53,75,.78)!important;
+  background:
+    radial-gradient(ellipse at 0% 100%,rgba(166,20,48,.22),transparent 68%),
+    radial-gradient(ellipse at 100% 0%,rgba(126,25,111,.19),transparent 66%),
+    linear-gradient(118deg,rgba(54,13,29,.68),rgba(19,10,20,.62) 55%,rgba(48,12,35,.60))!important;
+  box-shadow:
+    inset 0 1px rgba(255,215,220,.075),
+    inset 0 0 34px rgba(154,22,57,.09),
+    0 14px 36px rgba(0,0,0,.20),
+    0 0 24px rgba(174,24,70,.055)!important;
+  backdrop-filter:blur(5px) saturate(128%)!important;
+  -webkit-backdrop-filter:blur(5px) saturate(128%)!important;
+}
+.booking-form-grid>label:nth-child(3n+2),
+.booking-form .booking-message{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(156,27,125,.22),transparent 68%),
+    radial-gradient(ellipse at 0% 100%,rgba(179,22,48,.16),transparent 68%),
+    linear-gradient(118deg,rgba(43,12,30,.68),rgba(17,10,21,.60) 56%,rgba(43,13,40,.64))!important;
+}
+.booking-form input,
+.booking-form textarea{
+  background:
+    linear-gradient(105deg,rgba(103,17,37,.22),rgba(24,10,23,.24) 58%,rgba(99,20,77,.18))!important;
+  border-bottom-color:rgba(244,129,143,.55)!important;
+}
+.booking-form select{
+  background:
+    linear-gradient(105deg,rgba(106,17,39,.72),rgba(37,12,35,.86) 58%,rgba(93,20,77,.72))!important;
+  border-color:rgba(245,119,135,.54)!important;
+}
+.booking-form-heading{
+  color:rgba(255,239,239,.94)!important;
+}
+.booking-privacy{
+  color:rgba(239,218,224,.78)!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.9)!important;
+}
+.booking-submit{
+  background:
+    radial-gradient(ellipse at 0% 100%,rgba(226,34,65,.28),transparent 65%),
+    radial-gradient(ellipse at 100% 0%,rgba(164,29,126,.25),transparent 66%),
+    linear-gradient(105deg,rgba(91,13,34,.96),rgba(43,12,39,.96) 58%,rgba(91,14,48,.96))!important;
+  box-shadow:0 14px 40px rgba(0,0,0,.30),0 0 30px rgba(193,27,72,.12),inset 0 1px rgba(255,220,224,.16)!important;
+}
+.booking-footer{
+  background:
+    radial-gradient(ellipse at 0% 50%,rgba(178,19,49,.20),transparent 65%),
+    radial-gradient(ellipse at 100% 50%,rgba(131,22,115,.18),transparent 65%),
+    linear-gradient(90deg,rgba(42,9,24,.56),rgba(15,9,18,.66),rgba(40,10,37,.54))!important;
+  box-shadow:0 -12px 34px rgba(149,19,58,.07)!important;
+}
+@media(max-width:700px){
+  .booking-form-section{
+    background:
+      radial-gradient(ellipse 110% 360px at 0% 10%,rgba(181,16,47,.25),transparent 74%),
+      radial-gradient(ellipse 110% 420px at 100% 35%,rgba(134,20,119,.23),transparent 74%),
+      radial-gradient(ellipse 115% 400px at 0% 66%,rgba(195,25,47,.22),transparent 75%),
+      radial-gradient(ellipse 110% 380px at 100% 94%,rgba(133,22,109,.22),transparent 74%),
+      linear-gradient(180deg,rgba(20,7,17,.08),rgba(9,6,13,.04) 50%,rgba(17,6,16,.12))!important;
+  }
+  .booking-form-grid>label,
+  .booking-form .booking-message{
+    background:
+      radial-gradient(ellipse at 0% 100%,rgba(177,20,50,.24),transparent 70%),
+      radial-gradient(ellipse at 100% 0%,rgba(139,24,118,.21),transparent 68%),
+      linear-gradient(118deg,rgba(57,13,31,.70),rgba(20,10,22,.64) 56%,rgba(51,12,39,.66))!important;
+  }
+}
