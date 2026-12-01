@@ -2327,3 +2327,45 @@ html{scroll-padding-top:100px}
         rgba(7,5,9,.76) 100%);
   }
 }
+
+
+/* ARTIST SECTION — definitive lower-half lettering mask.
+   Preserve the original upper stage image; fully cover the lower image area so
+   oversized artwork lettering cannot bleed through behind the copy. */
+#artist.artist-section::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 78% 24% at 50% 76%,rgba(126,12,30,.30) 0%,rgba(91,9,26,.17) 44%,transparent 80%),
+    radial-gradient(ellipse 46% 22% at 8% 72%,rgba(105,18,88,.19) 0%,transparent 80%),
+    radial-gradient(ellipse 46% 22% at 94% 72%,rgba(155,43,15,.19) 0%,transparent 82%),
+    linear-gradient(180deg,
+      rgba(7,5,9,0) 0%,
+      rgba(7,5,9,0) 38%,
+      rgba(7,5,9,.94) 46%,
+      #09070a 53%,
+      #09070a 100%)!important;
+}
+#artist.artist-section .section-head,
+#artist.artist-section .section-layout{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  #artist.artist-section::after{
+    background:
+      radial-gradient(ellipse 100% 23% at 50% 76%,rgba(132,13,31,.32) 0%,rgba(91,9,26,.17) 46%,transparent 82%),
+      radial-gradient(ellipse 58% 20% at 4% 72%,rgba(108,17,82,.19) 0%,transparent 82%),
+      radial-gradient(ellipse 58% 20% at 98% 73%,rgba(155,43,15,.19) 0%,transparent 84%),
+      linear-gradient(180deg,
+        rgba(7,5,9,0) 0%,
+        rgba(7,5,9,0) 36%,
+        rgba(7,5,9,.96) 45%,
+        #09070a 51%,
+        #09070a 100%)!important;
+  }
+}
