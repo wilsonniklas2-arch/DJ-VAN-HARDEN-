@@ -2232,3 +2232,57 @@ html{scroll-padding-top:100px}
       linear-gradient(90deg,rgba(5,3,7,.04),transparent 50%,rgba(5,3,7,.04))!important;
   }
 }
+
+
+/* ARTIST SECTION — fill the empty central stage with subtle club atmosphere.
+   Keep the existing stage artwork, typography, layout and all other sections unchanged. */
+#artist.artist-section{
+  background-color:#09070a!important;
+  background-position:center 42%!important;
+}
+#artist.artist-section::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(108deg,transparent 0%,rgba(160,20,34,.10) 17%,transparent 31%),
+    linear-gradient(252deg,transparent 0%,rgba(160,20,34,.10) 16%,transparent 30%),
+    radial-gradient(ellipse 66% 30% at 50% 43%,rgba(92,10,24,.25) 0%,rgba(75,8,22,.14) 48%,transparent 82%),
+    radial-gradient(ellipse 48% 24% at 18% 53%,rgba(112,15,37,.19) 0%,transparent 78%),
+    radial-gradient(ellipse 48% 24% at 84% 54%,rgba(112,15,37,.17) 0%,transparent 78%);
+  mix-blend-mode:screen;
+}
+#artist.artist-section::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 72% 24% at 50% 36%,rgba(117,16,30,.19) 0%,rgba(70,9,24,.10) 46%,transparent 82%),
+    radial-gradient(ellipse 88% 18% at 50% 79%,rgba(158,18,28,.15) 0%,transparent 76%),
+    linear-gradient(180deg,rgba(4,4,7,.04) 0%,rgba(4,4,7,.02) 46%,rgba(4,4,7,.22) 100%);
+}
+#artist.artist-section .section-head,
+#artist.artist-section .section-layout{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  #artist.artist-section{
+    background-position:center 42%!important;
+    background-size:cover!important;
+  }
+  #artist.artist-section::before{
+    background:
+      linear-gradient(108deg,transparent 0%,rgba(160,20,34,.12) 18%,transparent 34%),
+      linear-gradient(252deg,transparent 0%,rgba(160,20,34,.12) 17%,transparent 33%),
+      radial-gradient(ellipse 82% 28% at 50% 42%,rgba(100,10,27,.29) 0%,rgba(75,8,22,.15) 50%,transparent 84%),
+      radial-gradient(ellipse 55% 22% at 12% 54%,rgba(112,15,37,.19) 0%,transparent 80%),
+      radial-gradient(ellipse 55% 22% at 90% 54%,rgba(112,15,37,.18) 0%,transparent 80%);
+  }
+}
