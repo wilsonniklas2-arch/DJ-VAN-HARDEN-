@@ -2369,3 +2369,48 @@ html{scroll-padding-top:100px}
         #09070a 100%)!important;
   }
 }
+
+
+/* ARTIST — fully eliminate the leftover oversized lettering in the lower artwork.
+   Keep the upper artist banner visible; replace everything below it with a
+   deliberate dark club gradient and restrained red/violet ambient glow. */
+#artist.artist-section{
+  background-color:#09070a!important;
+}
+#artist.artist-section::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 78% 20% at 50% 70%,rgba(126,12,30,.28) 0%,rgba(91,9,25,.15) 48%,transparent 82%),
+    radial-gradient(ellipse 48% 19% at 7% 72%,rgba(105,18,88,.16) 0%,transparent 82%),
+    radial-gradient(ellipse 48% 19% at 96% 72%,rgba(155,43,15,.16) 0%,transparent 84%),
+    linear-gradient(180deg,
+      rgba(7,5,9,0) 0%,
+      rgba(7,5,9,0) 34%,
+      rgba(7,5,9,.78) 38%,
+      #09070a 44%,
+      #09070a 100%)!important;
+}
+#artist.artist-section .section-head,
+#artist.artist-section .section-layout{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  #artist.artist-section::after{
+    background:
+      radial-gradient(ellipse 92% 20% at 50% 70%,rgba(132,13,31,.30) 0%,rgba(91,9,25,.16) 48%,transparent 84%),
+      radial-gradient(ellipse 58% 18% at 3% 73%,rgba(108,17,82,.17) 0%,transparent 84%),
+      radial-gradient(ellipse 58% 18% at 98% 73%,rgba(155,43,15,.17) 0%,transparent 86%),
+      linear-gradient(180deg,
+        rgba(7,5,9,0) 0%,
+        rgba(7,5,9,0) 32%,
+        rgba(7,5,9,.84) 37%,
+        #09070a 43%,
+        #09070a 100%)!important;
+  }
+}
