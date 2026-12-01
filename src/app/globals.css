@@ -2812,3 +2812,32 @@ html{scroll-padding-top:100px}
     -webkit-backdrop-filter:blur(1px) saturate(1.16)!important;
   }
 }
+
+
+/* CHANGE LOCK — ONLY THE 01 → 02 SECTION SEAM.
+   Blend the Artist section's dark magenta smoke into the top of the Sound artwork.
+   No section content, dimensions, player styles, assets or playback code are changed. */
+#sound.content-section.sound-section::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  height:clamp(150px,24vh,280px)!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 78% 48% at 18% 0%,rgba(128,18,91,.30) 0%,transparent 78%),
+    radial-gradient(ellipse 74% 44% at 84% 4%,rgba(157,20,58,.26) 0%,transparent 78%),
+    linear-gradient(180deg,#08070a 0%,rgba(8,7,10,.92) 18%,rgba(8,7,10,.66) 43%,rgba(8,7,10,.26) 74%,transparent 100%)!important;
+}
+@media(max-width:700px){
+  #sound.content-section.sound-section::before{
+    height:clamp(170px,22vh,245px)!important;
+    background:
+      radial-gradient(ellipse 90% 48% at 12% 0%,rgba(128,18,91,.32) 0%,transparent 80%),
+      radial-gradient(ellipse 88% 44% at 90% 4%,rgba(157,20,58,.28) 0%,transparent 80%),
+      linear-gradient(180deg,#08070a 0%,rgba(8,7,10,.90) 19%,rgba(8,7,10,.62) 49%,rgba(8,7,10,.22) 78%,transparent 100%)!important;
+  }
+}
