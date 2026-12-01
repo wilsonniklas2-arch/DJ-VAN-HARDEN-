@@ -2050,3 +2050,37 @@ html{scroll-padding-top:100px}
       url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center top / cover no-repeat!important;
   }
 }
+
+
+/* SOUND REFERENCE RESTORE — image 2
+   Keep the existing player markup, playback logic and control styling intact.
+   Restore the original full-bleed blurred metallic artwork behind the player. */
+#sound.content-section.sound-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-color:#09090c!important;
+  background-image:
+    linear-gradient(180deg,rgba(4,4,7,.08) 0%,rgba(4,4,7,.10) 48%,rgba(4,4,7,.20) 100%),
+    url("/images/9A3F06D4-0683-4664-B357-A104A2A32E7A.png")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+#sound.content-section.sound-section::before{content:none!important;display:none!important}
+#sound.content-section.sound-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(4,4,7,.10),rgba(4,4,7,.015) 50%,rgba(4,4,7,.10))!important;
+}
+#sound.content-section.sound-section>*{position:relative!important;z-index:1!important}
+#sound .sound-experience,#sound .sound-player,#sound .soundcloud-cta{position:relative!important;z-index:2!important}
+@media(max-width:700px){
+  #sound.content-section.sound-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+}
