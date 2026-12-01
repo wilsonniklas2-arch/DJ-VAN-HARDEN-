@@ -1717,3 +1717,47 @@ html{scroll-padding-top:100px}
   #sound .player-bottomline{font-size:6px!important;letter-spacing:.1em!important}
   #sound .sound-player-note{text-align:left!important}
 }
+
+
+/* PLAY CONTROL — understated dark chrome with a restrained red signal accent */
+#sound .player-play{
+  flex:0 0 58px!important;
+  width:58px!important;
+  height:58px!important;
+  border:1px solid rgba(202,211,219,.72)!important;
+  border-radius:50%!important;
+  color:#e7e9ec!important;
+  background:
+    radial-gradient(circle at 34% 27%,rgba(87,96,106,.55),rgba(22,25,30,.94) 56%,rgba(5,7,10,.98) 100%)!important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.2),
+    inset 0 -3px 8px rgba(0,0,0,.8),
+    0 2px 8px rgba(0,0,0,.62),
+    0 0 0 1px rgba(172,182,192,.12)!important;
+  text-shadow:none!important;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease,background .2s ease!important;
+}
+#sound .player-play svg{
+  width:21px!important;
+  height:21px!important;
+  fill:#e52d43!important;
+  filter:drop-shadow(0 0 4px rgba(229,45,67,.48))!important;
+}
+#sound .player-play:hover{
+  transform:translateY(-1px)!important;
+  border-color:rgba(226,49,67,.9)!important;
+  background:radial-gradient(circle at 34% 27%,rgba(93,39,47,.65),rgba(20,19,23,.96) 58%,rgba(5,7,10,.99) 100%)!important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.22),
+    inset 0 -3px 8px rgba(0,0,0,.8),
+    0 3px 10px rgba(0,0,0,.7),
+    0 0 13px rgba(218,35,55,.2)!important;
+}
+#sound .player-play:focus-visible{
+  outline:2px solid rgba(229,45,67,.9)!important;
+  outline-offset:4px!important;
+}
+@media(max-width:700px){
+  #sound .player-play{flex-basis:54px!important;width:54px!important;height:54px!important}
+  #sound .player-play svg{width:19px!important;height:19px!important}
+}
