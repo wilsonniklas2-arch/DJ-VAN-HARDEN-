@@ -2133,3 +2133,26 @@ html{scroll-padding-top:100px}
     background-size:cover!important;
   }
 }
+
+
+/* FINAL SOUND BACKDROP — use the exact newly uploaded GitHub artwork (IMG_3190.jpeg).
+   Background only: do not alter the player, logo, controls, audio logic or SoundCloud link. */
+#sound.content-section.sound-section{
+  background-color:#09070a!important;
+  background-image:
+    linear-gradient(180deg,rgba(5,3,7,.14) 0%,rgba(5,3,7,.10) 48%,rgba(5,3,7,.20) 100%),
+    url("https://raw.githubusercontent.com/wilsonniklas2-arch/DJ-VAN-HARDEN-/phase-1-foundation/IMG_3190.jpeg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+#sound.content-section.sound-section::before{content:none!important;display:none!important}
+#sound.content-section.sound-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(5,3,7,.10),rgba(5,3,7,.015) 50%,rgba(5,3,7,.10))!important;
+}
+#sound.content-section.sound-section>*{position:relative!important;z-index:1!important}
