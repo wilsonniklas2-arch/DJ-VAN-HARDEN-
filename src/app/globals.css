@@ -2086,28 +2086,29 @@ html{scroll-padding-top:100px}
 }
 
 
-/* PLAYER BRAND BACKDROP — hide oversized artwork lettering behind the centered logo.
-   Visual-only layer: player markup, sizing, controls and playback are not changed. */
+
+
+/* SOUND SECTION — industrial club atmosphere, no oversized logo typography.
+   Keep the approved player and its centered logo completely unchanged. */
+#sound.content-section.sound-section{
+  background-color:#08090b!important;
+  background-image:
+    linear-gradient(180deg,rgba(4,5,8,.16) 0%,rgba(4,5,8,.20) 50%,rgba(4,5,8,.30) 100%),
+    url("/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
 #sound .sound-player-brand{
   position:relative!important;
-  isolation:isolate!important;
-  z-index:0!important;
+  isolation:auto!important;
+  z-index:auto!important;
 }
-#sound .sound-player-brand::before{
-  content:""!important;
-  position:absolute!important;
-  z-index:-1!important;
-  top:-22px!important;
-  bottom:-22px!important;
-  left:50%!important;
-  width:150vw!important;
-  transform:translateX(-50%)!important;
-  pointer-events:none!important;
-  background:
-    radial-gradient(ellipse at 50% 52%,rgba(8,9,12,.98) 0%,rgba(8,9,12,.94) 34%,rgba(8,9,12,.78) 58%,rgba(8,9,12,.22) 82%,transparent 100%),
-    radial-gradient(ellipse at 50% 100%,rgba(176,18,35,.20),transparent 62%)!important;
-}
-#sound .sound-player-brand img{
-  position:relative!important;
-  z-index:1!important;
+#sound .sound-player-brand::before{content:none!important;display:none!important}
+#sound .sound-player-brand img{position:static!important;z-index:auto!important}
+@media(max-width:700px){
+  #sound.content-section.sound-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
 }
