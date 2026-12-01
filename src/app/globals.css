@@ -2183,3 +2183,52 @@ html{scroll-padding-top:100px}
     radial-gradient(ellipse 70% 22% at 50% 78%, rgba(190,24,31,.16) 0%, transparent 75%),
     linear-gradient(90deg,rgba(5,3,7,.08),rgba(5,3,7,.01) 50%,rgba(5,3,7,.08))!important;
 }
+
+
+/* SOUND — FINAL UPPER BLACK-AREA FILL
+   Add a soft red/amber club glow and violet haze to the remaining dark pocket
+   above the player. This is a background overlay only: no player, logo,
+   typography, spacing, controls or playback code is changed. */
+#sound.content-section.sound-section::after{
+  background:
+    radial-gradient(ellipse 92% 30% at 50% 27%,
+      rgba(128,18,31,.38) 0%,
+      rgba(105,13,31,.25) 34%,
+      rgba(72,10,35,.12) 62%,
+      transparent 88%),
+    radial-gradient(ellipse 58% 25% at 12% 35%,
+      rgba(122,24,106,.24) 0%,
+      rgba(91,16,76,.12) 48%,
+      transparent 82%),
+    radial-gradient(ellipse 58% 25% at 90% 34%,
+      rgba(171,65,17,.22) 0%,
+      rgba(119,34,17,.11) 48%,
+      transparent 84%),
+    radial-gradient(ellipse 74% 22% at 50% 47%,
+      rgba(105,13,28,.20) 0%,
+      transparent 82%),
+    radial-gradient(ellipse 42% 18% at 50% 8%,
+      rgba(138,25,37,.16) 0%,
+      transparent 82%),
+    linear-gradient(90deg,rgba(5,3,7,.06),rgba(5,3,7,0) 50%,rgba(5,3,7,.06))!important;
+}
+@media(max-width:700px){
+  #sound.content-section.sound-section::after{
+    background:
+      radial-gradient(ellipse 112% 27% at 50% 27%,
+        rgba(132,18,32,.42) 0%,
+        rgba(103,13,31,.27) 38%,
+        rgba(72,10,35,.12) 66%,
+        transparent 90%),
+      radial-gradient(ellipse 70% 24% at 8% 35%,
+        rgba(122,24,106,.25) 0%,
+        transparent 82%),
+      radial-gradient(ellipse 70% 24% at 94% 34%,
+        rgba(171,65,17,.23) 0%,
+        transparent 84%),
+      radial-gradient(ellipse 82% 20% at 50% 47%,
+        rgba(105,13,28,.22) 0%,
+        transparent 82%),
+      linear-gradient(90deg,rgba(5,3,7,.04),transparent 50%,rgba(5,3,7,.04))!important;
+  }
+}
