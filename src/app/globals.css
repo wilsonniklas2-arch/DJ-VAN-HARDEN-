@@ -1528,3 +1528,105 @@ html{scroll-padding-top:100px}
  }
  .booking-page{background-attachment:scroll!important}
 }
+
+
+/* APPROVED PLAYER RESTORE — preserve audio logic and controls; remove only the boxed panels */
+#sound .sound-experience{
+  margin-top:34px!important;
+  padding:clamp(8px,2vw,18px) 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#sound .sound-player{
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding:clamp(12px,2.2vw,22px) 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#sound .sound-player:before{display:none!important}
+#sound .sound-player-brand{max-width:410px!important}
+#sound .sound-player-trackline{background:rgba(230,236,240,.15)!important}
+#sound .sound-player-note{margin-top:12px!important}
+#sound .soundcloud-cta{
+  border-radius:2px!important;
+  background:linear-gradient(105deg,rgba(18,22,27,.42),rgba(93,21,31,.28),rgba(14,17,21,.42))!important;
+  border-color:rgba(190,202,213,.42)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 5px 18px rgba(0,0,0,.12)!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+#sound .soundcloud-cta:hover{
+  background:linear-gradient(105deg,rgba(28,34,40,.68),rgba(116,24,37,.48),rgba(20,24,29,.68))!important;
+}
+
+/* Smooth artwork hand-off between Artist and Sound; retain readable text */
+#artist.artist-section{
+  background-color:#100d12!important;
+  background-image:
+    linear-gradient(180deg,rgba(7,7,9,.04) 0%,rgba(7,7,9,.08) 56%,rgba(7,7,9,.24) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+#artist.artist-section:before{display:none!important}
+#artist.artist-section:after{
+  background:linear-gradient(180deg,rgba(7,7,9,.08),rgba(7,7,9,.12) 55%,rgba(7,7,9,.3))!important;
+}
+#sound.content-section.sound-section{
+  background-color:#100d12!important;
+  background-image:
+    linear-gradient(180deg,rgba(7,7,9,.22),rgba(7,7,9,.3)),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+#sound.content-section.sound-section:before{display:none!important}
+#sound.content-section.sound-section:after{
+  background:linear-gradient(180deg,rgba(7,7,9,.12),rgba(7,7,9,.22) 70%,rgba(7,7,9,.38))!important;
+}
+
+/* Booking background: keep the red club artwork visible for the full form height */
+.booking-page{
+  background-color:#100d12!important;
+  background-image:none!important;
+}
+.booking-page:before{
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  background:
+    linear-gradient(180deg,rgba(5,5,8,.16),rgba(5,5,8,.22) 45%,rgba(5,5,8,.34)),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center top/cover repeat-y!important;
+}
+.booking-backdrop{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  min-height:100%!important;
+  background-image:url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  opacity:.82!important;
+}
+.booking-page:before{
+  background:
+    linear-gradient(180deg,rgba(5,5,8,.18),rgba(5,5,8,.24) 45%,rgba(5,5,8,.38)),
+    linear-gradient(90deg,rgba(5,5,8,.2),rgba(5,5,8,.06) 52%,rgba(5,5,8,.2))!important;
+}
+@media(max-width:700px){
+  #sound .sound-experience{margin-top:28px!important;padding:8px 0!important}
+  #sound .sound-player{padding:10px 0!important}
+  #artist.artist-section,#sound.content-section.sound-section{background-position:center top!important}
+  .booking-page:before{background:linear-gradient(180deg,rgba(5,5,8,.2),rgba(5,5,8,.3))!important}
+  .booking-backdrop{background-position:center top!important;background-size:auto 100vh!important}
+}
