@@ -2112,3 +2112,38 @@ html{scroll-padding-top:100px}
     background-size:cover!important;
   }
 }
+
+
+
+/* SOUND BACKDROP CLEANUP — remove oversized background lettering only.
+   The player component, centered player logo, controls and playback logic remain untouched.
+   A feathered atmospheric blur replaces the typography visible behind the player,
+   without creating a highlighted card around the logo. */
+#sound .sound-experience{
+  position:relative!important;
+  isolation:isolate!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#sound .sound-experience::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  inset:-22px -18px!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(9,8,13,.54) 0%,rgba(8,8,12,.40) 48%,rgba(8,8,12,.12) 76%,transparent 100%)!important;
+  -webkit-backdrop-filter:blur(19px) saturate(.78)!important;
+  backdrop-filter:blur(19px) saturate(.78)!important;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%)!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%)!important;
+}
+#sound .sound-player,
+#sound .sound-player-note{
+  position:relative!important;
+  z-index:1!important;
+}
