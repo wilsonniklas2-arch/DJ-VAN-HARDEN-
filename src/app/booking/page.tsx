@@ -30,12 +30,15 @@ export default function BookingPage() {
 
   useEffect(()=>{
     const code=new URLSearchParams(window.location.search).get("lang") as Language | null;
-    if(code && languages.some(item=>item.code===code)){setLanguage(code);setResponseLanguage(code);}
+    const saved=window.localStorage.getItem("vh-site-language") as Language | null;
+    const selected=code || saved;
+    if(selected && languages.some(item=>item.code===selected)){setLanguage(selected);setResponseLanguage(selected);}
   },[]);
 
   const changeLanguage=(value:Language)=>{
     setLanguage(value);
     setResponseLanguage(value);
+    window.localStorage.setItem("vh-site-language",value);
     document.documentElement.lang=value;
     const url=new URL(window.location.href);
     url.searchParams.set("lang",value);
@@ -54,7 +57,7 @@ export default function BookingPage() {
         <Link href="/" className="booking-brand">VH<span> / </span>VAN HARDEN</Link>
         <div className="booking-header-right">
           <label className="booking-language"><span>LANGUAGE</span><select value={language} onChange={e=>changeLanguage(e.target.value as Language)} aria-label="Website language">{languages.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></label>
-          <Link href="/" className="booking-back-link">← {t.back}</Link>
+          <button type="button" className="booking-back-link" onClick={()=>{if(window.history.length>1){window.history.back();}else{window.location.href="/";}}}>← {t.back}</button>
         </div>
       </header>
 
