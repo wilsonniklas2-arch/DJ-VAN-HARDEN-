@@ -1447,7 +1447,7 @@ html{scroll-padding-top:100px}
 }
 
 
-/* VISUAL COHESION UPDATE — entry, artist-to-sound transition, booking */
+/* Entry button refinement only — preserve the original site and player styling */
 .entry-enter{
   width:min(76%,390px)!important;
   min-height:54px!important;
@@ -1461,85 +1461,7 @@ html{scroll-padding-top:100px}
 }
 .entry-enter span{color:#e34a53!important}
 .entry-enter:hover{background:linear-gradient(105deg,rgba(25,27,31,.55),rgba(102,24,38,.48),rgba(15,16,19,.55))!important;border-color:rgba(245,245,245,.82)!important}
-.site-header nav{gap:clamp(12px,2vw,30px)!important}
-.site-header nav a,.intro-nav{white-space:nowrap}
-.site-language-control select{cursor:pointer}
-.artist-section{
-  background:#080809!important;
-  padding-bottom:clamp(95px,12vw,150px)!important;
-}
-.artist-section::before{
-  background-size:min(100%,1120px) auto!important;
-  background-position:center 70px!important;
-  opacity:.82!important;
-  filter:brightness(.86) saturate(.94)!important;
-}
-.artist-section::after{
-  background:
-    linear-gradient(180deg,rgba(5,5,6,.04) 0%,rgba(5,5,6,.08) 34%,rgba(5,5,6,.68) 67%,#080809 100%),
-    linear-gradient(90deg,rgba(5,5,6,.35),rgba(5,5,6,.12) 50%,rgba(5,5,6,.4))!important;
-}
-.artist-section .section-layout{margin-top:clamp(350px,43vw,520px)!important}
-.sound-section{
-  border-top:1px solid rgba(226,230,234,.12)!important;
-  background:#080809!important;
-}
-#sound.content-section.sound-section::before{
-  background-size:cover!important;
-  background-position:center center!important;
-  opacity:.94!important;
-}
-#sound.content-section.sound-section::after{
-  background:
-    linear-gradient(180deg,#080809 0%,rgba(8,8,9,.72) 9%,rgba(0,0,0,.08) 35%,rgba(0,0,0,.18) 76%,rgba(0,0,0,.48) 100%),
-    linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.02) 50%,rgba(0,0,0,.22))!important;
-}
-#booking.content-section.booking-section::before{
-  background-image:url("/images/FCCC326B-56E4-4E6D-AF5B-A4A54086AE48.png"),url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
-  background-size:cover!important;
-  background-position:center center!important;
-  filter:saturate(.82) hue-rotate(8deg)!important;
-  opacity:.9!important;
-}
-#booking.content-section.booking-section::after{
-  background:
-    radial-gradient(ellipse at 78% 28%,rgba(104,35,119,.18),transparent 48%),
-    linear-gradient(180deg,rgba(5,5,8,.36),rgba(5,5,8,.24) 40%,rgba(5,5,8,.82)),
-    linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 55%,rgba(0,0,0,.4))!important;
-}
-.booking-back-link{
-  appearance:none!important;
-  border:0!important;
-  padding:9px 0!important;
-  background:transparent!important;
-  cursor:pointer!important;
-  font:inherit!important;
-  color:rgba(238,241,243,.72)!important;
-}
-.booking-back-link:hover{color:#fff!important}
-.booking-page .booking-backdrop{
-  background-image:
-    linear-gradient(135deg,rgba(72,26,87,.18),rgba(0,0,0,0) 48%,rgba(131,24,43,.12)),
-    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
-  background-size:cover!important;
-  background-position:center top!important;
-  opacity:.88!important;
-}
-.booking-page:before{
-  background:
-    radial-gradient(ellipse at 82% 18%,rgba(103,46,128,.18),transparent 42%),
-    linear-gradient(180deg,rgba(0,0,0,.44),rgba(0,0,0,.28) 36%,rgba(0,0,0,.8))!important;
-}
-@media(max-width:700px){
-  .artist-section::before{background-size:100% auto!important;background-position:center 65px!important;opacity:.8!important}
-  .artist-section .section-layout{margin-top:clamp(320px,83vw,430px)!important}
-  .artist-section::after{
-    background:linear-gradient(180deg,rgba(5,5,6,.02),rgba(5,5,6,.12) 36%,rgba(5,5,6,.76) 68%,#080809 100%)!important;
-  }
-  #sound.content-section.sound-section::before{background-size:cover!important;background-position:center center!important}
-  .site-header{gap:10px!important}
-  .header-brand-group{gap:9px!important}
-  .brand img{width:112px!important}
-  .header-sound{font-size:7px!important;gap:5px!important}
-  .site-header nav{gap:9px!important}
-}
+
+/* Keep the complete booking page on its atmospheric background */
+.booking-page{min-height:100vh;background:#070708}
+.booking-backdrop{position:absolute;inset:0;min-height:100%;background-size:cover;background-position:center top;background-repeat:no-repeat}
