@@ -142,7 +142,7 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
         </div>
         <nav aria-label="Main navigation">
           <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="/booking">BOOKING</a>
-          <label className="site-language-control" aria-label="Website language"><span>LANG</span><select defaultValue="en" onChange={(event) => { window.location.href = `/booking?lang=${event.target.value}`; }}><option value="en">EN</option><option value="de">DE</option><option value="af">AF</option><option value="tr">TR</option><option value="fr">FR</option><option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="ar">AR</option></select></label>
+          <label className="site-language-control" aria-label="Website language"><span>LANG</span><select defaultValue="en" onChange={(event) => { localStorage.setItem("vh-site-language", event.target.value); document.documentElement.lang = event.target.value; window.dispatchEvent(new CustomEvent("vh-language-change", { detail: event.target.value })); }}><option value="en">EN</option><option value="de">DE</option><option value="af">AF</option><option value="tr">TR</option><option value="fr">FR</option><option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="ar">AR</option></select></label>
         </nav>
       </header>
 
