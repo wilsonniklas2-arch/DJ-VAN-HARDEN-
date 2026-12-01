@@ -2489,3 +2489,127 @@ html{scroll-padding-top:100px}
       url("/images/3654FD18-8D65-4B8D-8A1D-9514AA362D36.png") center 48% / cover no-repeat!important;
   }
 }
+
+
+/* FINAL SECTION TRANSITIONS + BOOKING TYPOGRAPHY CLEANUP
+   Background-only: keep all page copy, the player, logo artwork and controls intact.
+   Use the uploaded clean stage artwork where no baked-in lettering can double the live heading. */
+
+/* 01 → 02: fade the Artist artwork down into the Sound section's club palette. */
+#artist.content-section.artist-section{
+  background-color:#08070a!important;
+  background-image:
+    linear-gradient(180deg,rgba(5,4,8,.08) 0%,rgba(5,4,8,.08) 64%,rgba(5,4,8,.42) 82%,#08070a 100%),
+    url("/images/3654FD18-8D65-4B8D-8A1D-9514AA362D36.png")!important;
+  background-size:cover!important;
+  background-position:center 42%!important;
+  background-repeat:no-repeat!important;
+}
+#artist.content-section.artist-section::before{content:none!important;display:none!important}
+#artist.content-section.artist-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 90% 22% at 50% 78%,rgba(142,17,34,.22) 0%,transparent 78%),
+    linear-gradient(180deg,rgba(5,4,8,.04) 0%,transparent 62%,rgba(8,7,10,.58) 88%,#08070a 100%)!important;
+}
+#artist.content-section.artist-section>.section-head,
+#artist.content-section.artist-section>.section-layout{position:relative!important;z-index:1!important}
+
+/* Sound: soften both edges so it visually receives Artist above and hands off to Booking below. */
+#sound.content-section.sound-section{
+  background-color:#08070a!important;
+  background-image:
+    linear-gradient(180deg,#08070a 0%,rgba(8,7,10,.60) 7%,rgba(5,3,7,.10) 24%,rgba(5,3,7,.12) 76%,rgba(8,7,10,.64) 93%,#08070a 100%),
+    url("/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+#sound.content-section.sound-section::before{content:none!important;display:none!important}
+#sound.content-section.sound-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 88% 24% at 50% 15%,rgba(133,17,34,.18) 0%,transparent 80%),
+    radial-gradient(ellipse 84% 22% at 50% 82%,rgba(145,20,28,.16) 0%,transparent 78%),
+    linear-gradient(180deg,#08070a 0%,transparent 16%,transparent 78%,#08070a 100%)!important;
+}
+#sound.content-section.sound-section>*{position:relative!important;z-index:1!important}
+#sound .sound-experience,#sound .sound-player,#sound .soundcloud-cta{position:relative!important;z-index:2!important}
+
+/* 02 → 03: booking receives the same red/black stage mood without a hard seam. */
+#booking.content-section.booking-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  color:#f2f0eb!important;
+  background-color:#08070a!important;
+  background-image:
+    linear-gradient(180deg,#08070a 0%,rgba(8,7,10,.48) 9%,rgba(5,4,7,.20) 32%,rgba(5,4,7,.28) 72%,#08070a 100%),
+    url("/images/3654FD18-8D65-4B8D-8A1D-9514AA362D36.png")!important;
+  background-size:cover!important;
+  background-position:center 58%!important;
+  background-repeat:no-repeat!important;
+}
+#booking.content-section.booking-section::before{content:none!important;display:none!important}
+#booking.content-section.booking-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 78% 28% at 50% 48%,rgba(112,12,27,.16) 0%,transparent 78%),
+    linear-gradient(180deg,#08070a 0%,rgba(8,7,10,.18) 18%,rgba(8,7,10,.16) 68%,#08070a 100%)!important;
+}
+#booking.content-section.booking-section>.section-head,
+#booking.content-section.booking-section>.section-layout{position:relative!important;z-index:1!important}
+
+/* Booking heading: remove any inherited image-text effects and keep the live two-line title crisp. */
+#booking .section-main h2{
+  position:relative!important;
+  isolation:isolate!important;
+  color:#f4f2ef!important;
+  font-size:clamp(58px,8.5vw,118px)!important;
+  line-height:.82!important;
+  letter-spacing:-.085em!important;
+  text-shadow:0 8px 35px rgba(0,0,0,.62)!important;
+  background:none!important;
+  -webkit-text-fill-color:#f4f2ef!important;
+}
+#booking .section-main h2 em{
+  color:rgba(226,230,233,.62)!important;
+  -webkit-text-fill-color:rgba(226,230,233,.62)!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 8px 35px rgba(0,0,0,.62)!important;
+}
+#booking .section-head,#booking .section-layout{position:relative!important;z-index:1!important}
+#booking .section-head{color:rgba(238,240,241,.78)!important}
+#booking .section-head span:first-child,#booking .red-label{color:#e23b47!important}
+#booking .section-copy{color:rgba(235,237,239,.84)!important}
+#booking .outline-link{color:#f2f0eb!important;border-bottom-color:rgba(232,238,242,.62)!important}
+@media(max-width:700px){
+  #artist.content-section.artist-section{
+    background-position:center 40%!important;
+    background-size:cover!important;
+  }
+  #sound.content-section.sound-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+  #booking.content-section.booking-section{
+    background-position:center 54%!important;
+    background-size:cover!important;
+  }
+  #booking .section-main h2{
+    font-size:clamp(57px,14vw,92px)!important;
+    line-height:.84!important;
+  }
+}
