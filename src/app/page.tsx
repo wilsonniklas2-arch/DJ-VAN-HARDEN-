@@ -1,9 +1,88 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const soundCloudProfile = "https://soundcloud.com/user-935234407";
+const mixAudioUrl = "https://van-harden-player.b-cdn.net/Van%20Harden%20Techno%20Mix.mp3";
+
+function formatTime(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return `${minutes}:${String(remaining).padStart(2, "0")}`;
+}
+
+function IndependentAudioPlayer() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.85);
+
+  const togglePlayback = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const seek = (value: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(value)) return;
+    audio.currentTime = value;
+    setCurrentTime(value);
+  };
+
+  const changeVolume = (value: number) => {
+    const nextVolume = Math.min(1, Math.max(0, value));
+    setVolume(nextVolume);
+    if (audioRef.current) audioRef.current.volume = nextVolume;
+  };
+
+  return (
+    <div className={`sound-player${isPlaying ? " is-playing" : ""}`} aria-label="DJ Van Harden independent music player">
+      <audio
+        ref={audioRef}
+        src={mixAudioUrl}
+        preload="metadata"
+        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+        onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+      />
+      <div className="player-topline"><span>VH / AUDIO SYSTEM</span><span>01 — INDEPENDENT PLAYER</span></div>
+      <div className="sound-player-brand">
+        <Image src="/van-harden-player-logo.svg" alt="DJ Van Harden — Underground DNA" width={720} height={216} />
+      </div>
+      <div className="player-session"><span className="sound-player-kicker">THE UNDERGROUND SESSION</span><span className="player-live"><i /> {isPlaying ? "NOW PLAYING" : "READY TO PLAY"}</span></div>
+      <div className="player-track">
+        <div className="player-track-copy"><strong>DJ VAN HARDEN</strong><span>VAN HARDEN TECHNO MIX</span></div>
+        <div className="player-equalizer" aria-hidden="true">{[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map((bar) => <i key={bar} />)}</div>
+      </div>
+      <div className="player-controls">
+        <button className="player-play" type="button" onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"}>{isPlaying ? "Ⅱ" : "▶"}</button>
+        <span className="player-time">{formatTime(currentTime)}</span>
+        <input className="player-progress" type="range" min="0" max={duration || 1} step="1" value={Math.min(currentTime, duration || 1)} onChange={(event) => seek(Number(event.target.value))} aria-label="Wiedergabeposition" style={{ "--progress": `${duration ? (currentTime / duration) * 100 : 0}%` } as React.CSSProperties} />
+        <span className="player-time">{formatTime(duration)}</span>
+        <label className="player-volume" aria-label="Lautstärke"><span>VOL</span><input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => changeVolume(Number(event.target.value))} aria-label="Lautstärke" /></label>
+      </div>
+      <div className="sound-player-trackline"><i style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }} /></div>
+      <div className="player-bottomline"><span>{isPlaying ? "PLAYBACK ACTIVE" : "MANUAL PLAY ONLY"}</span><span>NO AUTOPLAY</span></div>
+    </div>
+  );
+}
 
 function EntryScreen({ onEnter }: { onEnter: () => void }) {
   return (
@@ -78,19 +157,7 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
             <p className="section-copy">A direct listening experience. The independent VAN HARDEN player is being prepared — separate from SoundCloud.</p>
             <div className="sound-experience">
               <div className="sound-atmosphere" aria-hidden="true"><span className="laser laser-one" /><span className="laser laser-two" /><span className="club-beam beam-one" /><span className="club-beam beam-two" /><span className="atmosphere-grid" /></div>
-              <div className="sound-player" aria-label="DJ Van Harden independent music player">
-                <div className="player-topline"><span>VH / AUDIO SYSTEM</span><span>01 — INDEPENDENT PLAYER</span></div>
-                <div className="sound-player-brand">
-                  <Image src="/van-harden-player-logo.svg" alt="DJ Van Harden — Underground DNA" width={720} height={216} />
-                </div>
-                <div className="player-session"><span className="sound-player-kicker">THE UNDERGROUND SESSION</span><span className="player-live"><i /> SYSTEM STANDBY</span></div>
-                <div className="player-track">
-                  <div className="player-track-copy"><strong>DJ VAN HARDEN</strong><span>INDEPENDENT AUDIO PLAYER</span></div>
-                  <div className="player-equalizer" aria-hidden="true">{[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map((bar) => <i key={bar} />)}</div>
-                </div>
-                <div className="sound-player-trackline"><i /></div>
-                <div className="player-bottomline"><span>TRACK FILE PENDING</span><span>MANUAL PLAY ONLY</span></div>
-              </div>
+              <IndependentAudioPlayer />        </div>
               <p className="sound-player-note">NO COMPROMISE. JUST THE SOUND.</p>
             </div>
             <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD PROFILE <b>↗</b></a>
