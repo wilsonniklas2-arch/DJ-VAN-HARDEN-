@@ -2613,3 +2613,15 @@ html{scroll-padding-top:100px}
     line-height:.84!important;
   }
 }
+
+
+/* PLAYER BACKGROUND RESTORE — reinstate the approved dark glass / blurred panel.
+   Only the outer player experience backdrop is restored; player content,
+   logo, controls, playback logic and surrounding section artwork stay untouched. */
+#sound .sound-experience{
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:linear-gradient(135deg,rgba(7,7,9,.72),rgba(7,7,9,.48))!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(9px)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+}
