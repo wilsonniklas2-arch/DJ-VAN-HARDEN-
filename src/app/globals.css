@@ -2168,3 +2168,18 @@ html{scroll-padding-top:100px}
     radial-gradient(ellipse 70% 22% at 50% 78%, rgba(190,24,31,.16) 0%, transparent 75%),
     linear-gradient(90deg,rgba(5,3,7,.08),rgba(5,3,7,.01) 50%,rgba(5,3,7,.08))!important;
 }
+
+
+/* SOUND UPPER ATMOSPHERE — extend the same restrained club haze behind the headline and intro.
+   Only the section background overlay changes; all copy, logo, player and controls stay untouched. */
+#sound.content-section.sound-section::after{
+  background:
+    radial-gradient(ellipse 76% 24% at 50% 16%, rgba(116,12,30,.30) 0%, rgba(82,8,25,.16) 42%, transparent 78%),
+    radial-gradient(ellipse 42% 24% at 8% 30%, rgba(112,20,104,.19) 0%, transparent 76%),
+    radial-gradient(ellipse 44% 24% at 94% 30%, rgba(154,48,13,.18) 0%, transparent 78%),
+    radial-gradient(ellipse 78% 30% at 50% 43%, rgba(112,12,27,.34) 0%, rgba(78,8,23,.20) 38%, transparent 76%),
+    radial-gradient(ellipse 42% 28% at 18% 58%, rgba(105,20,92,.18) 0%, transparent 76%),
+    radial-gradient(ellipse 44% 30% at 84% 58%, rgba(154,48,13,.18) 0%, transparent 78%),
+    radial-gradient(ellipse 70% 22% at 50% 78%, rgba(190,24,31,.16) 0%, transparent 75%),
+    linear-gradient(90deg,rgba(5,3,7,.08),rgba(5,3,7,.01) 50%,rgba(5,3,7,.08))!important;
+}
