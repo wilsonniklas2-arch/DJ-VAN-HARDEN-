@@ -154,10 +154,10 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
           <div className="section-main">
             <p className="red-label">NO DISTRACTIONS. JUST MUSIC.</p>
             <h2>FEEL THE<br /><em>FREQUENCY.</em></h2>
-            <p className="section-copy">A direct listening experience. The independent VAN HARDEN player is being prepared — separate from SoundCloud.</p>
+            <p className="section-copy">A direct listening experience. The independent VAN HARDEN player — separate from SoundCloud.</p>
             <div className="sound-experience">
               <div className="sound-atmosphere" aria-hidden="true"><span className="laser laser-one" /><span className="laser laser-two" /><span className="club-beam beam-one" /><span className="club-beam beam-two" /><span className="atmosphere-grid" /></div>
-              <IndependentAudioPlayer />        </div>
+              <IndependentAudioPlayer />
               <p className="sound-player-note">NO COMPROMISE. JUST THE SOUND.</p>
             </div>
             <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD PROFILE <b>↗</b></a>
