@@ -737,3 +737,141 @@ html{scroll-padding-top:100px}
 @media(prefers-reduced-motion:reduce){
   #sound .sound-player.is-playing .player-equalizer i{animation:none!important}
 }
+
+
+/* VAN HARDEN — FUTURISTIC METALLIC PLAYER ONLY */
+#sound .sound-experience{
+  padding:clamp(10px,2vw,20px)!important;
+  margin-top:34px!important;
+  border:1px solid rgba(190,202,213,.34)!important;
+  background:linear-gradient(145deg,rgba(17,20,24,.88),rgba(5,7,10,.82))!important;
+  box-shadow:0 26px 80px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+}
+#sound .sound-player{
+  position:relative!important;
+  max-width:690px!important;
+  padding:clamp(18px,3vw,30px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(205,216,226,.58)!important;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.075),transparent 24%,rgba(255,255,255,.025) 47%,transparent 72%),
+    repeating-linear-gradient(112deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#252b32 0%,#11161c 27%,#090c11 54%,#20262d 100%)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.9)!important;
+}
+#sound .sound-player:after{
+  content:"";
+  position:absolute;
+  inset:5px;
+  z-index:0;
+  pointer-events:none;
+  border:1px solid rgba(211,224,235,.10);
+  background:linear-gradient(120deg,rgba(255,255,255,.035),transparent 32%,transparent 68%,rgba(255,255,255,.025));
+}
+#sound .sound-player:before{
+  z-index:2!important;
+  width:3px!important;
+  background:linear-gradient(180deg,#f3f6f8 0%,#8996a2 22%,#dce3e9 48%,#9e1725 76%,#e6edf2 100%)!important;
+  box-shadow:0 0 15px rgba(185,203,218,.35),2px 0 12px rgba(0,0,0,.6)!important;
+}
+#sound .sound-player>*{position:relative;z-index:1}
+#sound .player-topline{
+  color:#aeb8c2!important;
+  border-color:rgba(211,224,235,.2)!important;
+  letter-spacing:.22em!important;
+  font-size:7px!important;
+}
+#sound .sound-player-brand{
+  max-width:235px!important;
+  margin:17px auto 18px!important;
+  filter:drop-shadow(0 7px 12px rgba(0,0,0,.8)) drop-shadow(0 0 9px rgba(194,211,226,.16))!important;
+}
+#sound .player-session{
+  border-color:rgba(211,224,235,.2)!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.045),transparent)!important;
+}
+#sound .sound-player-kicker{color:#d2d9df!important;letter-spacing:.23em!important}
+#sound .player-live{color:#aeb8c2!important}
+#sound .player-live i{
+  background:#c4d0d9!important;
+  box-shadow:0 0 9px rgba(202,218,230,.85)!important;
+}
+#sound .player-track-copy strong{
+  color:#f0f3f5!important;
+  text-shadow:0 1px 0 #68727b,0 5px 18px rgba(0,0,0,.8)!important;
+  letter-spacing:.14em!important;
+}
+#sound .player-track-copy span{color:#9da8b2!important;letter-spacing:.22em!important}
+#sound .player-equalizer i{
+  background:linear-gradient(180deg,#f2f5f7 0%,#aebbc6 40%,#65727e 100%)!important;
+  box-shadow:0 0 7px rgba(188,207,221,.24)!important;
+  opacity:.9!important;
+}
+#sound .player-controls{gap:10px!important}
+#sound .player-play{
+  background:linear-gradient(145deg,#f2f5f7 0%,#aeb8c1 22%,#59636d 49%,#20272e 72%,#c6d0d8 100%)!important;
+  border:1px solid rgba(241,247,251,.82)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),inset 0 -3px 5px rgba(0,0,0,.65),0 5px 18px rgba(0,0,0,.7),0 0 13px rgba(189,209,224,.16)!important;
+}
+#sound .player-play svg{fill:#111820!important;filter:drop-shadow(0 1px rgba(255,255,255,.35))}
+#sound .player-play:hover{filter:brightness(1.13)!important;transform:translateY(-1px)!important}
+#sound .player-time{color:#c2cbd3!important;font-variant-numeric:tabular-nums!important}
+#sound .player-progress{
+  height:4px!important;
+  border:1px solid rgba(220,231,239,.24)!important;
+  background:linear-gradient(90deg,#e3eaf0 var(--progress,0%),#353e47 var(--progress,0%))!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8)!important;
+}
+#sound .player-progress::-webkit-slider-thumb{
+  background:radial-gradient(circle at 35% 30%,#fff,#c6d1d9 48%,#697680 100%)!important;
+  border:1px solid #f4f7f9!important;
+  box-shadow:0 0 0 2px rgba(18,24,30,.9),0 0 12px rgba(209,225,236,.55)!important;
+}
+#sound .player-progress::-moz-range-thumb{
+  background:linear-gradient(145deg,#f7fafc,#7c8994)!important;
+  border:1px solid #eaf0f4!important;
+}
+#sound .player-volume{color:#aeb9c2!important}
+#sound .player-volume input{
+  background:linear-gradient(90deg,#dce4ea,#8996a1)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8)!important;
+}
+#sound .player-volume input::-webkit-slider-thumb{
+  background:linear-gradient(145deg,#fff,#87949f)!important;
+  border:1px solid #e7edf1!important;
+  box-shadow:0 0 8px rgba(210,226,237,.5)!important;
+}
+#sound .sound-player-trackline{
+  height:2px!important;
+  background:rgba(208,221,232,.16)!important;
+}
+#sound .sound-player-trackline i{
+  height:2px!important;
+  background:linear-gradient(90deg,#697783,#e6edf2,#aebbc6)!important;
+  box-shadow:0 0 9px rgba(198,216,229,.42)!important;
+}
+#sound .player-bottomline{color:#8996a1!important;letter-spacing:.2em!important}
+#sound .sound-player-note{color:#c0cbd3!important;letter-spacing:.24em!important}
+#sound .sound-player.is-playing .player-equalizer i{
+  animation-name:vhMetalEqualize!important;
+}
+@keyframes vhMetalEqualize{
+  from{transform:scaleY(.28);filter:brightness(.75)}
+  to{transform:scaleY(1);filter:brightness(1.35)}
+}
+@media(max-width:700px){
+  #sound .sound-experience{padding:8px!important;margin-top:25px!important}
+  #sound .sound-player{padding:16px 12px!important}
+  #sound .sound-player-brand{max-width:190px!important;margin:13px auto 15px!important}
+  #sound .player-topline{font-size:6px!important;letter-spacing:.13em!important}
+  #sound .player-track{gap:8px!important}
+  #sound .player-track-copy strong{font-size:clamp(13px,3.8vw,17px)!important;letter-spacing:.1em!important}
+  #sound .player-track-copy span{font-size:6px!important}
+  #sound .player-equalizer{max-width:40%!important;gap:2px!important}
+  #sound .player-equalizer i{width:2px!important}
+  #sound .player-controls{grid-template-columns:38px 32px minmax(18px,1fr) 34px!important;gap:6px!important}
+  #sound .player-play{width:38px!important;height:38px!important;flex-basis:38px!important}
+  #sound .player-volume input{width:86px!important}
+}
