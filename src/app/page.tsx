@@ -141,7 +141,8 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
           </a>
         </div>
         <nav aria-label="Main navigation">
-          <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="#booking">BOOKING</a>
+          <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="/booking">BOOKING</a>
+          <label className="site-language-control" aria-label="Website language"><span>LANG</span><select defaultValue="en" onChange={(event) => { window.location.href = `/booking?lang=${event.target.value}`; }}><option value="en">EN</option><option value="de">DE</option><option value="af">AF</option><option value="tr">TR</option><option value="fr">FR</option><option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="ar">AR</option></select></label>
         </nav>
       </header>
 
@@ -198,7 +199,7 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
             <p className="red-label">BRING THE SOUND TO YOUR FLOOR</p>
             <h2>MAKE IT<br /><em>LOUD.</em></h2>
             <p className="section-copy">For booking enquiries and collaboration requests, contact the artist via the official profile.</p>
-            <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">BOOKING ENQUIRIES <b>↗</b></a>
+            <a className="outline-link" href="/booking">BOOKING ENQUIRIES <b>↗</b></a>
           </div>
         </div>
       </section>
