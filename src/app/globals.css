@@ -1949,63 +1949,104 @@ html{scroll-padding-top:100px}
 }
 
 
-/* BACKGROUND ART DIRECTION — separate artwork per section.
-   The audio player styles below/above are intentionally not touched. */
-#artist.artist-section{
+
+/* CLEAN INDUSTRIAL CLUB ART DIRECTION
+   Background-only overrides. The approved audio-player component and its controls are intentionally untouched. */
+#artist.artist-section,
+#sound.content-section.sound-section,
+#booking.content-section.booking-section{
   position:relative!important;
   isolation:isolate!important;
   overflow:hidden!important;
-  background:#080708 url("/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png") center 38%/cover no-repeat!important;
+  background-color:#08090b!important;
+}
+
+/* Artist: atmospheric club architecture, no oversized repeated artist logo. */
+#artist.artist-section{
+  background-image:
+    linear-gradient(180deg,rgba(4,5,8,.16) 0%,rgba(4,5,8,.24) 48%,rgba(4,5,8,.48) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;
+  background-position:center 34%!important;
+  background-repeat:no-repeat!important;
 }
 #artist.artist-section::before{content:none!important;display:none!important}
 #artist.artist-section::after{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;
-  z-index:0!important;pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(5,5,7,.12),rgba(5,5,7,.18) 58%,rgba(5,5,7,.52))!important;
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(3,4,7,.2),transparent 52%,rgba(3,4,7,.2))!important;
 }
-#artist.artist-section .section-head,#artist.artist-section .section-layout{position:relative!important;z-index:1!important}
+#artist.artist-section .section-head,
+#artist.artist-section .section-layout{position:relative!important;z-index:1!important}
 
+/* Sound: preserve the player itself; only its surrounding section atmosphere is set here. */
 #sound.content-section.sound-section{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:#080708 url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center 44%/cover no-repeat!important;
+  background-image:
+    linear-gradient(180deg,rgba(4,4,7,.12) 0%,rgba(4,4,7,.18) 58%,rgba(4,4,7,.34) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;
+  background-position:center 50%!important;
+  background-repeat:no-repeat!important;
 }
 #sound.content-section.sound-section::before{content:none!important;display:none!important}
 #sound.content-section.sound-section::after{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;
-  z-index:0!important;pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(4,4,6,.22),rgba(4,4,6,.16) 52%,rgba(4,4,6,.44))!important;
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(4,4,7,.14),rgba(4,4,7,.02) 50%,rgba(4,4,7,.14))!important;
 }
 #sound.content-section.sound-section > *{position:relative!important;z-index:1!important}
 #sound.content-section.sound-section .sound-experience,
 #sound.content-section.sound-section .sound-player,
 #sound.content-section.sound-section .soundcloud-cta{position:relative!important;z-index:2!important}
 
-/* Booking form: one continuous artwork, no tiled/repeated logo and no second fixed image layer. */
+/* Booking: one full-page club atmosphere behind the complete form, not a black panel
+   and not a tiled/repeated logo image. */
 .booking-page{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:#080708!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#08090b!important;
+  background-image:none!important;
 }
-.booking-page::before{content:none!important;display:none!important}
-.booking-backdrop{
-  display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
-  min-height:100%!important;
-  background-image:url("/images/9A3F06D4-0683-4664-B357-A104A2A32E7A.png")!important;
-  background-size:100% auto!important;
-  background-position:center top!important;
-  background-repeat:no-repeat!important;
-  opacity:.72!important;
+.booking-page::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
   pointer-events:none!important;
+  background:
+    linear-gradient(180deg,rgba(5,5,8,.18) 0%,rgba(5,5,8,.28) 48%,rgba(5,5,8,.38) 100%),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center top / cover no-repeat!important;
 }
-.booking-header,.booking-intro,.booking-form-section,.booking-footer{position:relative!important;z-index:1!important}
-.booking-form-section{position:relative!important}
-.booking-form-section::after{
-  content:""!important;display:block!important;position:absolute!important;
-  left:-7vw!important;right:-7vw!important;bottom:0!important;height:clamp(150px,28vw,320px)!important;
-  z-index:-1!important;pointer-events:none!important;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,5,7,.58) 68%,#080708 100%)!important;
+.booking-backdrop{display:none!important}
+.booking-header,
+.booking-intro,
+.booking-form-section,
+.booking-footer{
+  position:relative!important;
+  z-index:1!important;
 }
+.booking-form input,
+.booking-form select,
+.booking-form textarea{
+  background-color:rgba(7,8,11,.48)!important;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.booking-form label,
+.booking-form-heading,
+.booking-privacy{ text-shadow:0 1px 8px rgba(0,0,0,.8)!important; }
+
 @media(max-width:700px){
-  #artist.artist-section{background-position:center 24%!important;background-size:cover!important}
-  #sound.content-section.sound-section{background-position:center 36%!important;background-size:cover!important}
-  .booking-backdrop{background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat!important}
+  #artist.artist-section{
+    background-position:center 38%!important;
+    background-size:cover!important;
+  }
+  #sound.content-section.sound-section{
+    background-position:center 48%!important;
+    background-size:cover!important;
+  }
+  .booking-page::before{
+    background:
+      linear-gradient(180deg,rgba(5,5,8,.16) 0%,rgba(5,5,8,.24) 52%,rgba(5,5,8,.34) 100%),
+      url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center top / cover no-repeat!important;
+  }
 }
