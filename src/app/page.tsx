@@ -127,93 +127,91 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
   );
 }
 
+const homeCopy = {
+  en: {
+    intro:"INTRO",artist:"ARTIST",sound:"SOUND",booking:"BOOKING",lang:"LANG",
+    independent:"INDEPENDENT ELECTRONIC MUSIC",heroOver:"THE SOUND. THE ENERGY. THE UNDERGROUND.",
+    slogan:"NO COMPROMISE. JUST THE SOUND.",explore:"EXPLORE THE SOUND",
+    artistTitle:"THE ARTIST",identity:"A / IDENTITY",underground:"UNDERGROUND DNA",
+    built:"BUILT FOR",night:"THE NIGHT.",artistCopy:"Independent electronic music. A distinct sound and an uncompromising underground mindset.",
+    soundTitle:"THE SOUND",listen:"B / LISTEN",noDistractions:"NO DISTRACTIONS. JUST MUSIC.",
+    feel:"FEEL THE",frequency:"FREQUENCY.",soundCopy:"A direct listening experience. The independent VAN HARDEN player — separate from SoundCloud.",
+    bookingTitle:"BOOKING",contact:"C / CONTACT",bring:"BRING THE SOUND TO YOUR FLOOR",
+    make:"MAKE IT",loud:"LOUD.",bookingCopy:"For booking enquiries and collaboration requests, contact the artist via the official profile.",
+    enquiries:"BOOKING ENQUIRIES",listenCloud:"LISTEN ON SOUNDCLOUD"
+  },
+  de: {
+    intro:"START",artist:"KÜNSTLER",sound:"SOUND",booking:"BOOKING",lang:"SPRACHE",
+    independent:"UNABHÄNGIGE ELEKTRONISCHE MUSIK",heroOver:"DER SOUND. DIE ENERGIE. DER UNDERGROUND.",
+    slogan:"KEINE KOMPROMISSE. NUR DER SOUND.",explore:"SOUND ENTDECKEN",
+    artistTitle:"DER KÜNSTLER",identity:"A / IDENTITÄT",underground:"UNDERGROUND DNA",
+    built:"GEMACHT FÜR",night:"DIE NACHT.",artistCopy:"Unabhängige elektronische Musik. Ein eigenständiger Sound und eine kompromisslose Underground-Mentalität.",
+    soundTitle:"DER SOUND",listen:"B / ANHÖREN",noDistractions:"KEINE ABLENKUNG. NUR MUSIK.",
+    feel:"SPÜRE DIE",frequency:"FREQUENZ.",soundCopy:"Ein direktes Hörerlebnis. Der unabhängige VAN-HARDEN-Player – getrennt von SoundCloud.",
+    bookingTitle:"BOOKING",contact:"C / KONTAKT",bring:"BRING DEN SOUND AUF DEINEN FLOOR",
+    make:"MACH ES",loud:"LAUT.",bookingCopy:"Für Booking-Anfragen und Kooperationen kontaktiere den Künstler über das offizielle Profil.",
+    enquiries:"BOOKING-ANFRAGEN",listenCloud:"AUF SOUNDCLOUD ANHÖREN"
+  }
+} as const;
+
 function MainWebsite({ onReturn }: { onReturn: () => void }) {
+  const [language,setLanguage]=useState<"en"|"de">("en");
+  const t=homeCopy[language];
+  useEffect(()=>{
+    const saved=window.localStorage.getItem("vh-site-language");
+    if(saved==="de"||saved==="en") setLanguage(saved);
+    const sync=()=>{const value=window.localStorage.getItem("vh-site-language");if(value==="de"||value==="en")setLanguage(value);};
+    window.addEventListener("storage",sync);
+    return ()=>window.removeEventListener("storage",sync);
+  },[]);
+  const changeLanguage=(value:"en"|"de")=>{
+    setLanguage(value);
+    window.localStorage.setItem("vh-site-language",value);
+    document.documentElement.lang=value;
+  };
+  const bookingHref="/booking?lang="+language;
   return (
     <main className="main-site">
       <header className="site-header">
         <div className="header-brand-group">
-          <button className="brand brand-return" type="button" onClick={onReturn} aria-label="Zurück zur Startseite">
+          <button className="brand brand-return" type="button" onClick={onReturn} aria-label="Back to intro">
             <Image src="/van-harden-logo.svg" alt="DJ Van Harden" width={190} height={58} priority />
           </button>
-          <a className="header-sound" href={soundCloudProfile} target="_blank" rel="noreferrer" aria-label="DJ Van Harden auf SoundCloud öffnen">
-            <span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-            <span>SOUNDCLOUD</span><svg className="header-sound-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" /></svg>
+          <a className="header-sound" href={soundCloudProfile} target="_blank" rel="noreferrer" aria-label="Open DJ Van Harden on SoundCloud">
+            <span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>SOUNDCLOUD</span><svg className="header-sound-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" /></svg>
           </a>
         </div>
         <nav aria-label="Main navigation">
-          <button type="button" className="intro-nav" onClick={onReturn}>INTRO</button><a href="#artist">ARTIST</a><a href="#sound">SOUND</a><a href="/booking">BOOKING</a>
-          <label className="site-language-control" aria-label="Website language"><span>LANG</span><select defaultValue="en" onChange={(event) => { localStorage.setItem("vh-site-language", event.target.value); document.documentElement.lang = event.target.value; window.dispatchEvent(new CustomEvent("vh-language-change", { detail: event.target.value })); }}><option value="en">EN</option><option value="de">DE</option><option value="af">AF</option><option value="tr">TR</option><option value="fr">FR</option><option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="ar">AR</option></select></label>
+          <button type="button" className="intro-nav" onClick={onReturn}>{t.intro}</button><a href="#artist">{t.artist}</a><a href="#sound">{t.sound}</a><a href={bookingHref}>{t.booking}</a>
+          <label className="site-language-control" aria-label="Website language"><span>{t.lang}</span><select value={language} onChange={event=>changeLanguage(event.target.value as "en"|"de")}><option value="en">EN</option><option value="de">DE</option></select></label>
         </nav>
       </header>
-
       <section className="main-hero" id="home">
-        <div className="main-hero-image">
-          <Image src="/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png" alt="DJ Van Harden Underground DNA portrait artwork" fill priority sizes="100vw" />
-        </div>
+        <div className="main-hero-image"><Image src="/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png" alt="DJ Van Harden Underground DNA portrait artwork" fill priority sizes="100vw" /></div>
         <div className="main-hero-shade" />
-        <div className="hero-top"><span>INDEPENDENT ELECTRONIC MUSIC</span><span>UNDERGROUND DNA / 01</span></div>
-        <div className="hero-copy">
-          <p className="hero-overline"><i /> THE SOUND. THE ENERGY. THE UNDERGROUND.</p>
-          <h1>DJ VAN<br /><em>HARDEN</em></h1>
-          <div className="hero-rule"><span>NO COMPROMISE. JUST THE SOUND.</span><span>VH<span className="registered">®</span></span></div>
-          <a className="hero-cta" href="#sound">EXPLORE THE SOUND <b>↓</b></a>
-        </div>
-        <div className="hero-foot"><span>01 — THE ARTIST</span><span>BUILT FOR THE NIGHT</span></div>
+        <div className="hero-top"><span>{t.independent}</span><span>UNDERGROUND DNA / 01</span></div>
+        <div className="hero-copy"><p className="hero-overline"><i /> {t.heroOver}</p><h1>DJ VAN<br /><em>HARDEN</em></h1><div className="hero-rule"><span>{t.slogan}</span><span>VH<span className="registered">®</span></span></div><a className="hero-cta" href="#sound">{t.explore} <b>↓</b></a></div>
+        <div className="hero-foot"><span>01 — {t.artistTitle}</span><span>BUILT FOR THE NIGHT</span></div>
       </section>
-
       <section className="content-section artist-section" id="artist">
-        <div className="section-head"><span>01</span><span>THE ARTIST</span><i /></div>
-        <div className="section-layout">
-          <p className="section-index">A / IDENTITY</p>
-          <div className="section-main">
-            <p className="red-label">UNDERGROUND DNA</p>
-            <h2>BUILT FOR<br /><em>THE NIGHT.</em></h2>
-            <p className="section-copy">Independent electronic music. A distinct sound and an uncompromising underground mindset.</p>
-          </div>
-        </div>
+        <div className="section-head"><span>01</span><span>{t.artistTitle}</span><i /></div>
+        <div className="section-layout"><p className="section-index">{t.identity}</p><div className="section-main"><p className="red-label">{t.underground}</p><h2>{t.built}<br /><em>{t.night}</em></h2><p className="section-copy">{t.artistCopy}</p></div></div>
       </section>
-
       <section className="content-section sound-section" id="sound">
-        <div className="section-head"><span>02</span><span>THE SOUND</span><i /></div>
-        <div className="section-layout">
-          <p className="section-index">B / LISTEN</p>
-          <div className="section-main">
-            <p className="red-label">NO DISTRACTIONS. JUST MUSIC.</p>
-            <h2>FEEL THE<br /><em>FREQUENCY.</em></h2>
-            <p className="section-copy">A direct listening experience. The independent VAN HARDEN player — separate from SoundCloud.</p>
-            <div className="sound-experience">
-              <div className="sound-atmosphere" aria-hidden="true"><span className="laser laser-one" /><span className="laser laser-two" /><span className="club-beam beam-one" /><span className="club-beam beam-two" /><span className="atmosphere-grid" /></div>
-              <IndependentAudioPlayer />
-              <p className="sound-player-note">NO COMPROMISE. JUST THE SOUND.</p>
-            </div>
-            <a className="soundcloud-cta" href={soundCloudProfile} target="_blank" rel="noreferrer"><span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>LISTEN ON SOUNDCLOUD</span><b aria-hidden="true">↗</b></a>
-          </div>
-        </div>
+        <div className="section-head"><span>02</span><span>{t.soundTitle}</span><i /></div>
+        <div className="section-layout"><p className="section-index">{t.listen}</p><div className="section-main"><p className="red-label">{t.noDistractions}</p><h2>{t.feel}<br /><em>{t.frequency}</em></h2><p className="section-copy">{t.soundCopy}</p>
+          <div className="sound-experience"><div className="sound-atmosphere" aria-hidden="true"><span className="laser laser-one" /><span className="laser laser-two" /><span className="club-beam beam-one" /><span className="club-beam beam-two" /><span className="atmosphere-grid" /></div><IndependentAudioPlayer /><p className="sound-player-note">{t.slogan}</p></div>
+          <a className="soundcloud-cta" href={soundCloudProfile} target="_blank" rel="noreferrer"><span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>{t.listenCloud}</span><b aria-hidden="true">↗</b></a>
+        </div></div>
       </section>
-
       <section className="content-section booking-section" id="booking">
-        <div className="section-head"><span>03</span><span>BOOKING</span><i /></div>
-        <div className="section-layout">
-          <p className="section-index">C / CONTACT</p>
-          <div className="section-main">
-            <p className="red-label">BRING THE SOUND TO YOUR FLOOR</p>
-            <h2>MAKE IT<br /><em>LOUD.</em></h2>
-            <p className="section-copy">For booking enquiries and collaboration requests, contact the artist via the official profile.</p>
-            <a className="outline-link" href="/booking">BOOKING ENQUIRIES <b>↗</b></a>
-          </div>
-        </div>
+        <div className="section-head"><span>03</span><span>{t.bookingTitle}</span><i /></div>
+        <div className="section-layout"><p className="section-index">{t.contact}</p><div className="section-main"><p className="red-label">{t.bring}</p><h2>{t.make}<br /><em>{t.loud}</em></h2><p className="section-copy">{t.bookingCopy}</p><a className="outline-link" href={bookingHref}>{t.enquiries} <b>↗</b></a></div></div>
       </section>
-
-      <footer className="site-footer">
-        <a href="#home" className="footer-brand">DJ VAN HARDEN</a>
-        <span>NO COMPROMISE. JUST THE SOUND.</span>
-        <a href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD ↗</a>
-        <span>© 2026 VAN HARDEN</span>
-      </footer>
+      <footer className="site-footer"><a href="#home" className="footer-brand">DJ VAN HARDEN</a><span>{t.slogan}</span><a href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD ↗</a><span>© 2026 VAN HARDEN</span></footer>
     </main>
   );
 }
-
 export default function HomePage() {
   const [entered, setEntered] = useState(false);
   return entered ? <MainWebsite onReturn={() => setEntered(false)} /> : <EntryScreen onEnter={() => setEntered(true)} />;
