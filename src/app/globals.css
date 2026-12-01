@@ -2088,40 +2088,33 @@ html{scroll-padding-top:100px}
 
 
 
-/* SOUND SECTION — industrial club atmosphere, no oversized logo typography.
-   Keep the approved player and its centered logo completely unchanged. */
+/* SOUND BACKGROUND — use the newly uploaded portrait club artwork.
+   The player component, centered player logo, controls and playback logic are untouched. */
 #sound.content-section.sound-section{
-  background-color:#08090b!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-color:#08070b!important;
   background-image:
-    linear-gradient(180deg,rgba(4,5,8,.16) 0%,rgba(4,5,8,.20) 50%,rgba(4,5,8,.30) 100%),
-    url("/images/21655BF7-ED93-4F52-9D9F-4E468045549E.png")!important;
+    linear-gradient(180deg,rgba(5,3,8,.12) 0%,rgba(5,3,8,.18) 52%,rgba(5,3,8,.24) 100%),
+    url("/images/F72E4877-CFCB-48A5-98AA-37901FC07BC0.png")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
 }
-#sound .sound-player-brand{
-  position:relative!important;
-  isolation:auto!important;
-  z-index:auto!important;
+#sound.content-section.sound-section::before{content:none!important;display:none!important}
+#sound.content-section.sound-section::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(5,3,8,.12),rgba(5,3,8,.02) 50%,rgba(5,3,8,.12))!important;
 }
-#sound .sound-player-brand::before{content:none!important;display:none!important}
-#sound .sound-player-brand img{position:static!important;z-index:auto!important}
-@media(max-width:700px){
-  #sound.content-section.sound-section{
-    background-position:center center!important;
-    background-size:cover!important;
-  }
-}
-
-
-
-/* SOUND BACKDROP CLEANUP — remove oversized background lettering only.
-   The player component, centered player logo, controls and playback logic remain untouched.
-   A feathered atmospheric blur replaces the typography visible behind the player,
-   without creating a highlighted card around the logo. */
+#sound.content-section.sound-section>*{position:relative!important;z-index:1!important}
 #sound .sound-experience{
   position:relative!important;
-  isolation:isolate!important;
+  isolation:auto!important;
   border:0!important;
   outline:0!important;
   box-shadow:none!important;
@@ -2129,21 +2122,14 @@ html{scroll-padding-top:100px}
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-#sound .sound-experience::before{
-  content:""!important;
-  position:absolute!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  inset:-22px -18px!important;
-  background:
-    radial-gradient(ellipse at 50% 48%,rgba(9,8,13,.54) 0%,rgba(8,8,12,.40) 48%,rgba(8,8,12,.12) 76%,transparent 100%)!important;
-  -webkit-backdrop-filter:blur(19px) saturate(.78)!important;
-  backdrop-filter:blur(19px) saturate(.78)!important;
-  mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%)!important;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%)!important;
-}
-#sound .sound-player,
-#sound .sound-player-note{
+#sound .sound-experience::before{content:none!important;display:none!important}
+#sound .sound-player,#sound .sound-player-note,#sound .soundcloud-cta{
   position:relative!important;
-  z-index:1!important;
+  z-index:2!important;
+}
+@media(max-width:700px){
+  #sound.content-section.sound-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
 }
