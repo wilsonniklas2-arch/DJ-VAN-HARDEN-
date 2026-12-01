@@ -15,6 +15,9 @@ function formatTime(seconds: number) {
 
 function IndependentAudioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
+  const sourceNodeRef = useRef<MediaElementAudioSourceNode | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -25,6 +28,23 @@ function IndependentAudioPlayer() {
     if (!audio) return;
     if (audio.paused) {
       try {
+        // iOS Safari does not reliably honor HTMLMediaElement.volume.
+        // Route playback through Web Audio so the gain slider controls output.
+        if (!audioContextRef.current) {
+          const AudioContextConstructor = window.AudioContext;
+          const context = new AudioContextConstructor();
+          const source = context.createMediaElementSource(audio);
+          const gain = context.createGain();
+          gain.gain.value = volume;
+          source.connect(gain);
+          gain.connect(context.destination);
+          audioContextRef.current = context;
+          sourceNodeRef.current = source;
+          gainNodeRef.current = gain;
+        }
+        if (audioContextRef.current.state === "suspended") {
+          await audioContextRef.current.resume();
+        }
         await audio.play();
         setIsPlaying(true);
       } catch {
@@ -46,13 +66,18 @@ function IndependentAudioPlayer() {
   const changeVolume = (value: number) => {
     const nextVolume = Math.min(1, Math.max(0, value));
     setVolume(nextVolume);
-    if (audioRef.current) audioRef.current.volume = nextVolume;
+    if (gainNodeRef.current && audioContextRef.current) {
+      gainNodeRef.current.gain.setTargetAtTime(nextVolume, audioContextRef.current.currentTime, 0.015);
+    } else if (audioRef.current) {
+      audioRef.current.volume = nextVolume;
+    }
   };
 
   return (
     <div className={`sound-player${isPlaying ? " is-playing" : ""}`} aria-label="DJ Van Harden independent music player">
       <audio
         ref={audioRef}
+        crossOrigin="anonymous"
         src={mixAudioUrl}
         preload="metadata"
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
@@ -160,10 +185,9 @@ function MainWebsite({ onReturn }: { onReturn: () => void }) {
               <IndependentAudioPlayer />
               <p className="sound-player-note">NO COMPROMISE. JUST THE SOUND.</p>
             </div>
-            <a className="outline-link" href={soundCloudProfile} target="_blank" rel="noreferrer">SOUNDCLOUD PROFILE <b>↗</b></a>
+            <a className="soundcloud-cta" href={soundCloudProfile} target="_blank" rel="noreferrer"><span className="soundcloud-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>LISTEN ON SOUNDCLOUD</span><b aria-hidden="true">↗</b></a>
           </div>
         </div>
-        <div className="sound-stripe"><span>VH</span><i /><span>UNDERGROUND DNA</span><a href={soundCloudProfile} target="_blank" rel="noreferrer">OPEN PROFILE ↗</a></div>
       </section>
 
       <section className="content-section booking-section" id="booking">
