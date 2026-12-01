@@ -57,7 +57,7 @@ export default function BookingPage() {
         <Link href="/" className="booking-brand">VH<span> / </span>VAN HARDEN</Link>
         <div className="booking-header-right">
           <label className="booking-language"><span>LANGUAGE</span><select value={language} onChange={e=>changeLanguage(e.target.value as Language)} aria-label="Website language">{languages.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></label>
-          <button type="button" className="booking-back-link" onClick={()=>{if(window.history.length>1){window.history.back();}else{window.location.href="/";}}}>← {t.back}</button>
+          <button type="button" className="booking-back-link" onClick={()=>{const ref=document.referrer;if(ref && new URL(ref).origin===window.location.origin){window.history.back();}else{window.location.href="/";}}}>← {t.back}</button>
         </div>
       </header>
 
