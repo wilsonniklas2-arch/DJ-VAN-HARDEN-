@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const soundCloudProfile = "https://soundcloud.com/user-935234407";
 const mixAudioUrl = "https://van-harden-player.b-cdn.net/Van%20Harden%20Techno%20Mix.mp3";
