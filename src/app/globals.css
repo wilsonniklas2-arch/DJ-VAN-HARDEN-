@@ -1465,3 +1465,66 @@ html{scroll-padding-top:100px}
 /* Keep the complete booking page on its atmospheric background */
 .booking-page{min-height:100vh;background:#070708}
 .booking-backdrop{position:absolute;inset:0;min-height:100%;background-size:cover;background-position:center top;background-repeat:no-repeat}
+
+
+/* CONTINUOUS ATMOSPHERE — use the existing club artwork through the complete sections */
+.artist-section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:#09080b!important;
+}
+.artist-section::before{
+  background-image:
+    url("/images/9A3F06D4-0683-4664-B357-A104A2A32E7A.png"),
+    url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:min(100%,1120px) auto,cover!important;
+  background-position:center 90px,center center!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;filter:none!important;
+}
+.artist-section::after{
+  background:
+    linear-gradient(180deg,rgba(5,5,7,.16) 0%,rgba(5,5,7,.08) 30%,rgba(5,5,7,.46) 72%,rgba(5,5,7,.74) 100%),
+    linear-gradient(90deg,rgba(5,5,7,.35),rgba(5,5,7,.12) 50%,rgba(5,5,7,.38))!important;
+}
+#sound.content-section.sound-section{
+  background:#08080a!important;
+  background-image:linear-gradient(180deg,rgba(5,5,7,.12),rgba(5,5,7,.38)),url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+#sound.content-section.sound-section::before{display:none!important}
+#sound.content-section.sound-section::after{
+  background:linear-gradient(180deg,rgba(5,5,7,.18),rgba(5,5,7,.16) 48%,rgba(5,5,7,.48))!important;
+}
+#booking.content-section.booking-section{
+  background:#08080a!important;
+  background-image:linear-gradient(180deg,rgba(5,5,7,.22),rgba(5,5,7,.48)),url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+#booking.content-section.booking-section::before{display:none!important}
+#booking.content-section.booking-section::after{
+  background:linear-gradient(180deg,rgba(5,5,7,.2),rgba(5,5,7,.36) 48%,rgba(5,5,7,.62))!important;
+}
+.booking-page{
+  background-color:#08080a!important;
+  background-image:linear-gradient(180deg,rgba(5,5,7,.44),rgba(5,5,7,.52)),url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png")!important;
+  background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important;
+}
+.booking-backdrop{display:none!important}
+.booking-page:before{
+  position:fixed!important;inset:0!important;
+  background:linear-gradient(180deg,rgba(5,5,7,.42),rgba(5,5,7,.5)),url("/images/FCCC326B-56E4-44D6-AF5B-A4A54086AE48.png") center/cover no-repeat!important;
+}
+.booking-form-section,.booking-intro,.booking-header,.booking-footer{position:relative;z-index:1}
+@media(max-width:700px){
+ .artist-section::before{
+  background-size:100% auto,cover!important;
+  background-position:center 10px,center center!important;
+ }
+ .artist-section::after{
+  background:linear-gradient(180deg,rgba(5,5,7,.08),rgba(5,5,7,.12) 34%,rgba(5,5,7,.5) 75%,rgba(5,5,7,.72))!important;
+ }
+ #sound.content-section.sound-section,#booking.content-section.booking-section{
+  background-position:center center!important;background-size:cover!important;
+ }
+ .booking-page{background-attachment:scroll!important}
+}
