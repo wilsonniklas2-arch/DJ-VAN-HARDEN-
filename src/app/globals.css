@@ -2933,3 +2933,42 @@ html{scroll-padding-top:100px}
       linear-gradient(180deg,rgba(5,4,8,.02) 0%,transparent 55%,rgba(8,7,10,.34) 82%,rgba(8,7,10,.72) 100%)!important;
   }
 }
+
+
+/* CHANGE LOCK — polish the HOMEPAGE → ARTIST seam only.
+   Remove the two visible horizontal rules and dissolve the artwork edge.
+   Preserve the approved section layout and all Sound/Player/Booking styles. */
+#artist.content-section.artist-section{
+  border-top:0!important;
+}
+#artist.content-section.artist-section::after{
+  background:
+    linear-gradient(180deg,
+      rgba(7,6,9,.42) 0%,
+      rgba(7,6,9,.26) 8%,
+      rgba(7,6,9,.08) 15%,
+      rgba(7,6,9,.48) 19%,
+      rgba(7,6,9,.18) 24%,
+      transparent 31%),
+    radial-gradient(ellipse 92% 23% at 50% 2%,rgba(119,16,76,.22) 0%,transparent 80%),
+    radial-gradient(ellipse 90% 30% at 50% 78%,rgba(142,17,34,.16) 0%,transparent 78%),
+    linear-gradient(180deg,rgba(5,4,8,.02) 0%,transparent 55%,rgba(8,7,10,.34) 82%,rgba(8,7,10,.72) 100%)!important;
+}
+@media(max-width:700px){
+  #artist.content-section.artist-section{
+    border-top:0!important;
+  }
+  #artist.content-section.artist-section::after{
+    background:
+      linear-gradient(180deg,
+        rgba(7,6,9,.48) 0%,
+        rgba(7,6,9,.28) 9%,
+        rgba(7,6,9,.08) 16%,
+        rgba(7,6,9,.52) 20%,
+        rgba(7,6,9,.18) 25%,
+        transparent 33%),
+      radial-gradient(ellipse 92% 23% at 50% 2%,rgba(119,16,76,.25) 0%,transparent 80%),
+      radial-gradient(ellipse 90% 30% at 50% 78%,rgba(142,17,34,.16) 0%,transparent 78%),
+      linear-gradient(180deg,rgba(5,4,8,.02) 0%,transparent 55%,rgba(8,7,10,.34) 82%,rgba(8,7,10,.72) 100%)!important;
+  }
+}
